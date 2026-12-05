@@ -1,0 +1,1151 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#12345a"><title>DPETLE — Suivi des projets routiers</title>
+<style>
+:root{--navy:#12345a;--blue:#1f5f99;--pale:#eef4fa;--ink:#172b43;--muted:#718096;--line:#e3eaf1;--bg:#f5f7fa;--green:#16865b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}.top{background:var(--navy);color:#fff;padding:18px max(20px,calc((100vw - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:13px}.logo{width:46px;height:46px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:21px}.brand small{display:block;color:#c8d8e8}.brand strong{font-size:17px}.demo{background:#dff6e9;color:#11623f;border-radius:30px;padding:5px 11px;font-size:12px;font-weight:800}.wrap{max-width:1180px;margin:26px auto;padding:0 18px}.hero{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:20px}.hero h1{margin:0;font-size:27px}.muted{color:var(--muted)}.nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}.nav button,.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;border-radius:9px;font-weight:650;cursor:pointer}.nav button.active,.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}button:hover{filter:brightness(.97)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 3px 12px #183b5b08}.stat label{display:block;color:var(--muted);font-size:13px}.stat b{display:block;font-size:27px;margin-top:6px}.section{margin-top:22px}.section h2{font-size:18px;margin:0 0 13px}.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.project{cursor:pointer;transition:.15s}.project:hover{border-color:#9bb9d4;transform:translateY(-1px)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.pill{font-size:11px;font-weight:800;border-radius:20px;padding:4px 9px;background:#e6f6ed;color:#16734e}.bar{height:8px;border-radius:10px;background:#edf1f5;overflow:hidden;margin:7px 0 13px}.bar i{height:100%;display:block;background:#23835e;border-radius:10px}.bar.blue i{background:#2876b9}.meta{font-size:13px;color:var(--muted)}.hidden{display:none!important}.detailgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.detailbox{background:#f7f9fc;border-radius:10px;padding:14px}.detailbox span{display:block;color:var(--muted);font-size:12px}.detailbox b{font-size:18px}.tablewrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:12px}table{width:100%;border-collapse:collapse;min-width:580px}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);font-size:13px}th{background:#f7f9fc;color:#52657a}td:last-child,th:last-child{text-align:right}.notice{background:#fff7e7;border:1px solid #f0dfbd;color:#76521c;padding:12px 14px;border-radius:10px;font-size:13px;margin-top:15px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.formrow{display:flex;gap:8px;flex-wrap:wrap}.formrow input{border:1px solid var(--line);border-radius:8px;padding:10px;min-width:180px;flex:1}.footer{text-align:center;color:#8492a2;font-size:12px;padding:30px 10px}@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.projects,.detailgrid{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.top{padding:14px 18px}.hero h1{font-size:23px}.wrap{margin:18px auto}.stat b{font-size:23px}}
+
+.edit-modal{position:fixed;inset:0;background:#10243b99;display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}.edit-modal.open{display:flex}.edit-panel{background:#fff;width:min(760px,100%);max-height:92vh;overflow:auto;border-radius:16px;padding:22px;box-shadow:0 20px 60px #0003}.edit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.edit-field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px;color:#43566b}.edit-field input,.edit-field select{width:100%;padding:11px;border:1px solid #cfd9e3;border-radius:9px;font:inherit;background:#fff}.edit-field input:focus,.edit-field select:focus{outline:2px solid #9fc4e5;border-color:#2876b9}.edit-error{color:#b42318;font-size:13px;margin-top:10px;min-height:20px}.edit-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px;flex-wrap:wrap}@media(max-width:560px){.edit-grid{grid-template-columns:1fr}.edit-panel{padding:16px}}
+.att-qty{max-width:110px}@media(max-width:700px){#attachments .tablewrap table{min-width:850px}}\n
+/* Interface V21 : navigation latérale et présentation modernisée */
+.top{position:sticky;top:0;z-index:900;min-height:82px;box-shadow:0 4px 18px #10243b18}
+.menu-toggle{display:none;border:1px solid #ffffff55;background:#ffffff18;color:#fff;border-radius:9px;padding:9px 12px;font-size:20px;cursor:pointer}
+.sidebar-backdrop{display:none}
+.nav{position:fixed;z-index:850;left:0;top:82px;bottom:0;width:246px;margin:0;padding:22px 14px;background:#fff;border-right:1px solid var(--line);box-shadow:5px 0 18px #183b5b08;display:flex;flex-direction:column;flex-wrap:nowrap;gap:7px;overflow-y:auto}
+.side-caption{font-size:10px;letter-spacing:1.2px;font-weight:850;color:#91a0b1;padding:2px 12px 12px}
+.nav button{width:100%;min-height:44px;text-align:left;padding:11px 13px;border:1px solid transparent;border-radius:10px;background:transparent;color:#52657a;font-size:14px;display:flex;align-items:center;gap:11px}
+.nav button:before{display:inline-grid;place-items:center;width:23px;font-size:16px;opacity:.9}
+.nav button[data-page="dashboard"]:before{content:"▦"}.nav button[data-page="projects"]:before{content:"⌂"}.nav button[data-page="markets"]:before{content:"▤"}.nav button[data-page="finance"]:before{content:"₫"}.nav button[data-page="attachments"]:before{content:"▧"}.nav button[data-page="work"]:before{content:"⚒"}.nav button[data-page="docs"]:before{content:"▣"}.nav button[data-page="reports"]:before{content:"▥"}
+.nav button.active{background:#eaf2fa;color:var(--navy);border-color:#d8e6f3;font-weight:800;box-shadow:inset 3px 0 #2876b9}
+.nav button:hover:not(.active){background:#f5f8fb;color:var(--navy)}
+.wrap{max-width:none;width:auto;margin:26px 34px 26px 280px;padding:0 18px}
+.hero{background:linear-gradient(115deg,#fff,#f0f6fc);border:1px solid var(--line);border-radius:15px;padding:22px 24px;margin-bottom:22px}
+.card{box-shadow:0 5px 18px #183b5b0a}
+.section h2{color:#183b5b}
+.btn{transition:background .15s,border-color .15s,transform .15s}.btn:active{transform:scale(.98)}
+@media(max-width:760px){
+ .top{min-height:72px;padding:12px 15px;gap:12px}.menu-toggle{display:block;flex:0 0 auto}.brand{gap:9px}.brand small{font-size:9px}.brand strong{font-size:14px}.logo{width:39px;height:39px;font-size:18px}.demo{font-size:10px;padding:5px 8px}
+ .nav{top:0;bottom:0;width:min(290px,84vw);padding:24px 15px;z-index:1100;transform:translateX(-105%);transition:transform .22s ease;box-shadow:12px 0 35px #10243b30;padding-top:28px}
+ body.sidebar-open .nav{transform:translateX(0)}
+ .sidebar-backdrop{position:fixed;inset:0;background:#10243b80;z-index:1050;display:block;opacity:0;visibility:hidden;transition:.2s}
+ body.sidebar-open .sidebar-backdrop{opacity:1;visibility:visible}
+ .wrap{width:auto;margin:17px 12px;padding:0 4px}.hero{padding:17px}.hero h1{font-size:21px}
+}
+
+</style></head><body>
+<header class="top"><button class="menu-toggle" type="button" aria-label="Ouvrir le menu" onclick="toggleSidebar()">☰</button><div class="brand"><div class="logo">DP</div><div><small>ROYAUME DU MAROC · MINISTÈRE DE L’ÉQUIPEMENT ET DE L’EAU</small><strong>DPETLE — BOULMANE</strong></div></div><span class="demo" id="connectionBadge">CONNEXION…</span></header>
+<main class="wrap">
+<section id="authPanel" class="card" style="margin-bottom:18px">
+ <h2 style="margin-top:0">Connexion à DPETLE</h2>
+ <p class="muted">Connectez-vous pour consulter et enregistrer les projets dans la base de données.</p>
+ <div class="formrow"><input id="authEmail" type="email" placeholder="Adresse e-mail"><input id="authPassword" type="password" placeholder="Mot de passe"></div>
+ <div class="actions"><button class="btn primary" onclick="login()">Se connecter</button><button class="btn" onclick="signup()">Créer un compte</button></div>
+ <p id="authMessage" class="meta"></p>
+</section>
+<div id="userBar" class="row hidden" style="margin-bottom:14px"><span class="meta" id="userEmail"></span><button class="btn" onclick="logout()">Déconnexion</button></div>
+<div class="sidebar-backdrop" id="sidebarBackdrop" onclick="closeSidebar()"></div><nav class="nav" id="sideNav"><div class="side-caption">NAVIGATION PRINCIPALE</div><button class="active" data-page="dashboard" onclick="show('dashboard')">Tableau de bord</button><button data-page="projects" onclick="show('projects')">Projets</button><button data-page="markets" onclick="show('markets')">Marchés & BOQ</button><button data-page="finance" onclick="show('finance')">Suivi financier</button><button data-page="attachments" onclick="show('attachments')">Attachements</button><button data-page="work" onclick="show('work')">Suivi des travaux</button><button data-page="docs" onclick="show('docs')">Documents</button><button data-page="reports" onclick="show('reports')">Rapports</button></nav>
+<section id="dashboard">
+ <div class="hero"><div><div class="muted">Plateforme provinciale de gestion</div><h1>Suivi des projets routiers</h1><div class="muted">Tableau de bord · Année 2026</div></div><button class="btn primary" onclick="show('projects')">Consulter les projets →</button></div>
+ <div class="row"><div><h2>Tableau de bord provincial</h2><p class="muted">Indicateurs calculés à partir des données enregistrées dans Supabase.</p></div><button class="btn" onclick="loadDashboard()">Actualiser</button></div>
+ <div class="stats section" id="dashboardStats">
+  <div class="card stat"><label>Projets suivis</label><b id="count">0</b></div>
+  <div class="card stat"><label>Montant total des marchés</label><b id="dashBudget">0 DH</b></div>
+  <div class="card stat"><label>Avancement physique moyen</label><b id="dashPhysical">0 %</b></div>
+  <div class="card stat"><label>Avancement financier global calculé</label><b id="dashFinancial">0 %</b></div>
+  <div class="card stat"><label>Marchés enregistrés</label><b id="dashMarketCount">0</b></div>
+  <div class="card stat"><label>Décomptes payés TTC</label><b id="dashPaid">0 DH</b></div>
+  <div class="card stat"><label>Documents archivés</label><b id="dashDocs">0</b></div>
+  <div class="card stat"><label>Marchés arrêtés</label><b id="dashStopped">0</b></div>
+ </div>
+ <div class="section"><h2>Répartition des projets par statut</h2><div class="card" id="dashStatus"></div></div>
+ <div class="section"><h2>Situation des marchés</h2><div id="dashMarkets" class="tablewrap"><div class="card muted">Connectez-vous pour charger les indicateurs.</div></div></div>
+ <div class="section"><h2>Projets récents</h2><div class="projects" id="dashProjects"></div></div>
+ <div class="notice">Les indicateurs reflètent uniquement les informations saisies et enregistrées. L’avancement financier moyen reprend le pourcentage renseigné dans la fiche projet ; les décomptes payés sont affichés séparément.</div>
+</section>
+<section id="projects" class="hidden"><div class="row"><h2>Gestion des projets</h2><button class="btn primary" onclick="newProject()">+ Nouveau projet</button></div><div class="projects" id="allProjects"></div><div id="newProjectBox" class="card hidden section"><h2>Créer un projet</h2><div class="formrow"><input id="newCode" placeholder="Code (ex. RP 5102)"><input id="newName" placeholder="Intitulé du projet"><input id="newKm" type="number" step="0.001" placeholder="Linéaire en km"></div><div class="actions"><button class="btn primary" onclick="addProject()">Ajouter</button><button class="btn" onclick="document.getElementById('newProjectBox').classList.add('hidden')">Annuler</button></div></div></section>
+<section id="detail" class="hidden"><div class="row"><h2 id="dTitle">Fiche projet</h2><button class="btn" onclick="show('projects')">← Retour aux projets</button></div><div class="card"><h3 id="dName"></h3><div class="detailgrid"><div class="detailbox"><span>Linéaire</span><b id="dKm"></b></div><div class="detailbox"><span>Montant total des marchés (TTC)</span><b id="dBudget"></b></div><div class="detailbox"><span>Date de démarrage</span><b id="dStart"></b></div><div class="detailbox"><span>Statut</span><b>En cours</b></div></div><div class="section"><div class="row"><b>Avancement physique</b><b id="dPhysical"></b></div><div class="bar"><i id="dPhysicalBar"></i></div><div class="row"><b>Avancement financier calculé</b><b id="dFinancial"></b></div><div class="bar blue"><i id="dFinancialBar"></i></div></div><div class="actions"><button class="btn primary" onclick="editProject()">Modifier le projet</button><button class="btn" style="color:#b42318;border-color:#f1c7c4" onclick="deleteProject()">Supprimer le projet</button></div><div class="section"><h2>Modules de suivi</h2><div class="projects"><div class="detailbox">📋 Articles du marché & BOQ</div><div class="detailbox">🧾 Attachements et métrés</div><div class="detailbox">💳 Décomptes</div><div class="detailbox">⏸️ Arrêts et reprises</div><div class="detailbox">📷 Photos du chantier</div><div class="detailbox">📁 Documents administratifs</div></div></div></div></section>
+<section id="markets" class="hidden">
+ <div class="row"><div><h2>Marchés & bordereau des prix</h2><p class="muted">Gestion des marchés liés aux projets et détail estimatif (BOQ).</p></div><button class="btn primary" onclick="openMarketForm()">+ Nouveau marché</button></div>
+ <div id="marketMessage" class="notice">Les marchés seront chargés depuis Supabase.</div>
+ <div id="marketsList" class="section"></div>
+ <div id="marketEditor" class="card section hidden">
+  <div class="row"><h3 id="marketFormTitle">Nouveau marché</h3><button class="btn" onclick="closeMarketForm()">Fermer</button></div>
+  <form id="marketForm" onsubmit="saveMarket(event)">
+   <div class="edit-grid">
+    <div class="edit-field"><label for="mProject">Projet associé *</label><select id="mProject" required></select></div>
+    <div class="edit-field"><label for="mNumber">N° du marché *</label><input id="mNumber" required placeholder="Ex. BL 05/2026"></div>
+    <div class="edit-field"><label for="mCompany">Entreprise</label><input id="mCompany" placeholder="Raison sociale"></div>
+    <div class="edit-field"><label for="mAmount">Montant du marché (DH)</label><input id="mAmount" type="number" min="0" step="0.01"></div>
+    <div class="edit-field"><label for="mAmountBasis">Base du montant</label><select id="mAmountBasis"><option value="TTC" selected>TTC — Toutes taxes comprises</option><option value="HT">HT — Hors taxes</option></select></div>
+    <div class="edit-field"><label for="mTvaRate">Taux de TVA (%)</label><input id="mTvaRate" type="number" min="0" max="100" step="0.01" value="20"></div>
+    <div class="edit-field"><label for="mDuration">Délai d'exécution (jours)</label><input id="mDuration" type="number" min="1" step="1"></div>
+    <div class="edit-field"><label for="mOrderDate">Date de l'ordre de service</label><input id="mOrderDate" type="date"></div>
+    <div class="edit-field"><label for="mStartDate">Date de démarrage</label><input id="mStartDate" type="date"></div>
+    <div class="edit-field"><label for="mStatus">Statut</label><select id="mStatus"><option>En cours</option><option>Achevé</option><option>Arrêté</option><option>En préparation</option></select></div>
+   </div>
+   <div id="marketFormError" class="edit-error"></div>
+   <div class="edit-actions"><button type="button" class="btn" onclick="closeMarketForm()">Annuler</button><button id="marketSaveBtn" class="btn primary" type="submit">Enregistrer le marché</button></div>
+  </form>
+ </div>
+ <div id="boqEditor" class="card section hidden">
+  <div class="row"><div><h3 id="boqTitle">Bordereau des prix</h3><p class="muted">Ajoutez les articles du marché. Les montants et totaux sont calculés automatiquement.</p></div><button class="btn" onclick="closeBoq()">Fermer</button></div>
+  <div class="edit-field" style="max-width:260px;margin:12px 0"><label for="boqTVA">TVA (%) — 20 % par défaut</label><input id="boqTVA" type="number" min="0" max="100" step="0.01" value="20" onchange="saveTVARate()"></div>
+  <div id="tvaSaveMessage" class="muted"></div>
+  <form id="boqForm" onsubmit="saveBoqItem(event)">
+   <div class="edit-grid">
+    <div class="edit-field"><label for="bNumber">N° prix *</label><input id="bNumber" required placeholder="01"></div>
+    <div class="edit-field"><label for="bDesignation">Désignation *</label><input id="bDesignation" required></div>
+    <div class="edit-field"><label for="bUnit">Unité</label><input id="bUnit" placeholder="m³, m², ml, U, F..."></div>
+    <div class="edit-field"><label for="bQuantity">Quantité</label><input id="bQuantity" type="number" min="0" step="0.001" value="0"></div>
+    <div class="edit-field"><label for="bPrice">Prix unitaire (DH)</label><input id="bPrice" type="number" min="0" step="0.01" value="0"></div>
+   </div>
+   <div class="row" style="margin-top:12px"><b>Montant de la ligne</b><b id="boqLineTotal">0,00 DH</b></div>
+   <div id="boqError" class="edit-error"></div>
+   <div class="edit-actions"><button class="btn" type="button" onclick="resetBoqForm()">Annuler / Effacer</button><button id="boqSaveBtn" class="btn primary" type="submit">Ajouter l'article</button></div>
+  </form>
+  <div class="card section" style="margin-top:16px">
+   <h3>Importer un bordereau Excel</h3>
+   <p class="muted">Formats acceptés : .xlsx, .xls et .csv. Préparez les colonnes : N° prix, Désignation, Unité, Quantité, Prix unitaire.</p>
+   <input id="boqExcelFile" type="file" accept=".xlsx,.xls,.csv" onchange="previewBoqExcel(event)">
+   <div id="boqImportStatus" class="edit-error"></div>
+   <div id="boqImportPreview"></div>
+   <div class="edit-actions"><button id="boqImportBtn" class="btn primary" type="button" disabled onclick="importBoqExcel()">Importer les lignes dans ce marché</button></div>
+  </div>
+  <div class="edit-actions section" style="flex-wrap:wrap">
+   <button class="btn" type="button" onclick="exportBoqExcel()">Exporter Excel</button>
+   <button class="btn primary" type="button" onclick="exportBoqPDF()">Exporter PDF</button>
+  </div>
+  <div id="boqExportStatus" class="muted" role="status"></div>
+  <div id="boqTable" class="section"></div>
+ </div>
+</section>
+<section id="finance" class="hidden">
+<h2>Suivi financier des marchés</h2>
+<div class="stats">
+ <div class="card stat"><label>Total des marchés (TTC)</label><b id="finTotalMarkets">0,00 DH</b></div>
+ <div class="card stat"><label>Total des décomptes payés</label><b id="finTotalPaid">0,00 DH</b></div>
+ <div class="card stat"><label>Reste à payer</label><b id="finRemaining">0,00 DH</b></div>
+</div>
+<div class="card section">
+ <h3>Choisir un marché</h3>
+ <div class="edit-field"><label for="financeMarketSelect">Marché</label><select id="financeMarketSelect" onchange="selectFinanceMarket(this.value)"><option value="">Sélectionner un marché</option></select></div>
+ <div class="stats section">
+  <div class="detailbox"><span>Montant du marché</span><b id="finMarketAmount">—</b></div>
+  <div class="detailbox"><span>Décomptes payés (TTC)</span><b id="finMarketPaid">—</b></div>
+  <div class="detailbox"><span>Reste à payer</span><b id="finMarketRemaining">—</b></div>
+  <div class="detailbox"><span>Avancement financier</span><b id="finMarketProgress">—</b></div>
+ </div>
+ <h3 class="section" id="decompteFormTitle">Ajouter un décompte</h3>
+ <form id="decompteForm" onsubmit="saveDecompte(event)">
+  <div class="formrow">
+   <div class="edit-field"><label for="dNumber">N° décompte *</label><input id="dNumber" required placeholder="Ex. Décompte provisoire N°1"></div>
+   <div class="edit-field"><label for="dDate">Date</label><input id="dDate" type="date"></div>
+   <div class="edit-field"><label for="dAmount">Montant HT (DH) *</label><input id="dAmount" type="number" min="0" step="0.01" required value="0" oninput="updateDecomptePreview()"></div>
+   <div class="edit-field"><label for="dTva">TVA (%)</label><input id="dTva" type="number" min="0" max="100" step="0.01" value="20" oninput="updateDecomptePreview()"></div>
+   <div class="edit-field"><label for="dStatus">État</label><select id="dStatus"><option>En préparation</option><option>Validé</option><option>Payé</option></select></div>
+  </div>
+  <p><b>Montant TTC estimé : <span id="dTtcPreview">0,00 DH</span></b></p>
+  <div class="edit-field"><label for="dNotes">Observations</label><textarea id="dNotes" rows="2" placeholder="Observations facultatives"></textarea></div>
+  <div class="actions"><button class="btn" type="button" onclick="resetDecompteForm()">Annuler</button><button class="btn primary" id="dSaveBtn" type="submit">Enregistrer le décompte</button></div>
+  <p id="decompteMessage" class="meta" role="status"></p>
+ </form>
+</div>
+<div class="section">
+ <h3>Historique des décomptes</h3>
+ <div class="actions" style="flex-wrap:wrap;margin-bottom:12px">
+  <button class="btn" type="button" onclick="exportFinanceExcel()">Exporter le suivi Excel</button>
+  <button class="btn primary" type="button" onclick="exportFinancePDF()">Exporter le suivi PDF</button>
+ </div>
+ <p id="financeExportMessage" class="meta" role="status"></p>
+ <div id="decomptesList" class="tablewrap"><div class="card muted">Sélectionnez un marché pour afficher les décomptes.</div></div>
+</div>
+<div class="notice">L'avancement financier est calculé sur la base des décomptes au statut « Payé » divisés par le montant du marché. Vérifiez les montants et statuts avant toute saisie officielle.</div>
+</section>
+
+<section id="attachments" class="hidden">
+ <div class="row"><div><h2>Attachements & suivi des travaux</h2><p class="muted">Saisie des quantités exécutées par article du bordereau des prix.</p></div><button class="btn" type="button" onclick="loadAttachments()">Actualiser</button></div>
+ <div class="card section">
+  <h3>Créer un attachement</h3>
+  <form id="attachmentForm" onsubmit="saveAttachment(event)">
+   <div class="edit-grid">
+    <div class="edit-field"><label for="attMarket">Marché *</label><select id="attMarket" required onchange="loadAttachmentItems()"><option value="">Sélectionner un marché</option></select></div>
+    <div class="edit-field"><label for="attNumber">N° d'attachement *</label><input id="attNumber" required placeholder="Ex. Attachement N°1"></div>
+    <div class="edit-field"><label for="attDate">Date *</label><input id="attDate" type="date" required></div>
+    <div class="edit-field"><label for="attStart">Période du</label><input id="attStart" type="date"></div>
+    <div class="edit-field"><label for="attEnd">Période au</label><input id="attEnd" type="date"></div>
+   </div>
+   <div id="attItemsHost" class="section"><div class="card muted">Choisissez un marché pour charger les articles du BOQ.</div></div>
+   <div class="row section"><b>Total de l'attachement HT</b><b id="attTotal">0,00 DH</b></div>
+   <div id="attMessage" class="edit-error" role="status"></div>
+   <div class="edit-actions"><button class="btn" type="reset" onclick="resetAttachmentForm()">Réinitialiser</button><button class="btn primary" id="attSaveBtn" type="submit">Enregistrer l'attachement</button></div>
+  </form>
+ </div>
+ <div class="section"><h3>Historique des attachements</h3><div id="attachmentsHistory" class="tablewrap"><div class="card muted">Chargement…</div></div></div>
+ <div class="notice">Les quantités saisies représentent les quantités de l'attachement concerné. Le cumul est calculé à partir des attachements enregistrés pour chaque article. Vérifiez les métrés avant validation.</div>
+</section>
+
+
+<section id="work" class="hidden">
+ <div class="row"><div><h2>Suivi physique des travaux</h2><p class="muted">Situation cumulée des quantités exécutées, calculée à partir des attachements enregistrés et du BOQ.</p></div><button class="btn" type="button" onclick="loadWorkProgress()">Actualiser</button></div>
+ <div class="card section">
+  <div class="edit-field" style="max-width:560px"><label for="workMarket">Marché à suivre</label><select id="workMarket" onchange="loadWorkProgress()"><option value="">Sélectionner un marché</option></select></div>
+  <div id="workMessage" class="meta" style="margin-top:10px">Sélectionnez un marché pour afficher sa situation physique.</div>
+ </div>
+ <div id="workStats" class="stats section"></div>
+ <div class="section"><h3>Avancement par article du BOQ</h3><div id="workItems" class="tablewrap"><div class="card muted">Aucune situation à afficher.</div></div></div>
+ <div class="notice">L'avancement présenté est estimé sur la base des quantités cumulées dans tous les attachements enregistrés, quel que soit leur état (Brouillon ou validé). Il constitue un outil de suivi et ne remplace pas la validation contradictoire des métrés.</div>
+</section>
+
+<section id="docs" class="hidden">
+ <h2>Gestion des documents et photos</h2>
+ <div class="card section">
+  <h3>Ajouter un document</h3>
+  <form id="documentForm" onsubmit="uploadProjectDocument(event)">
+   <div class="formrow">
+    <div class="edit-field"><label for="docProject">Projet</label><select id="docProject"><option value="">Sélectionner un projet</option></select></div>
+    <div class="edit-field"><label for="docMarket">Marché</label><select id="docMarket"><option value="">Sélectionner un marché</option></select></div>
+    <div class="edit-field"><label for="docCategory">Type de document *</label><select id="docCategory" required>
+     <option value="CPS">CPS</option><option value="Marché">Marché</option><option value="Ordre de service">Ordre de service</option><option value="Attachement">Attachement</option><option value="Décompte">Décompte</option><option value="PV">Procès-verbal (PV)</option><option value="Rapport">Rapport de suivi</option><option value="Photo chantier">Photo chantier</option><option value="Plan">Plan</option><option value="Autre">Autre</option>
+    </select></div>
+    <div class="edit-field"><label for="docNumber">N° / Référence</label><input id="docNumber" placeholder="Référence du document"></div>
+    <div class="edit-field"><label for="docTitle">Titre du document *</label><input id="docTitle" required placeholder="Ex. CPS - RP 5106"></div>
+    <div class="edit-field"><label for="docDate">Date du document</label><input id="docDate" type="date"></div>
+   </div>
+   <div class="edit-field"><label for="docFile">Fichier * (PDF, Excel ou image)</label><input id="docFile" type="file" accept=".pdf,.xlsx,.xls,.csv,.jpg,.jpeg,.png" required><small class="muted">Formats acceptés : PDF, Excel (.xlsx, .xls, .csv), JPG et PNG. Les fichiers Word ne sont pas acceptés.</small></div>
+   <div class="edit-field"><label for="docNotes">Observations</label><textarea id="docNotes" rows="2" placeholder="Observations facultatives"></textarea></div>
+   <div class="actions"><button class="btn" type="reset">Effacer</button><button class="btn primary" id="docUploadBtn" type="submit">Téléverser le document</button></div>
+   <p id="docMessage" class="meta" role="status"></p>
+  </form>
+ </div>
+ <div class="section">
+  <div class="row"><h3>Documents enregistrés</h3><button class="btn" type="button" onclick="loadProjectDocuments()">Actualiser</button></div>
+  <div class="formrow">
+   <div class="edit-field"><label for="docFilterProject">Filtrer par projet</label><select id="docFilterProject" onchange="loadProjectDocuments()"><option value="">Tous les projets</option></select></div>
+   <div class="edit-field"><label for="docFilterCategory">Filtrer par type</label><select id="docFilterCategory" onchange="loadProjectDocuments()"><option value="">Tous les types</option><option>CPS</option><option>Marché</option><option>Ordre de service</option><option>Attachement</option><option>Décompte</option><option>PV</option><option>Rapport</option><option>Photo chantier</option><option>Plan</option><option>Autre</option></select></div>
+  </div>
+  <div id="documentsList" class="tablewrap"><div class="card muted">Chargement des documents…</div></div>
+ </div>
+ <div class="notice">Les fichiers sont conservés dans un espace privé Supabase. Accès réservé aux utilisateurs authentifiés.</div>
+</section>
+<section id="reports" class="hidden">
+ <div class="row"><div><h2>Rapports & situations des projets</h2><p class="muted">Génération d’une situation à partir des données enregistrées dans Supabase.</p></div><button class="btn" type="button" onclick="loadProjectReport()">Actualiser</button></div>
+ <div class="card section">
+  <div class="edit-grid">
+   <div class="edit-field"><label for="reportProject">Projet</label><select id="reportProject" onchange="loadProjectReport()"><option value="">Tous les projets</option></select></div>
+   <div class="edit-field"><label for="reportMonth">Mois d’analyse</label><input id="reportMonth" type="month" onchange="loadProjectReport()"></div>
+  </div>
+  <p class="meta">Les avancements physique et financier affichés sont les dernières valeurs enregistrées. Les décomptes du mois sont filtrés selon leur date.</p>
+  <div class="actions"><button class="btn" type="button" onclick="exportProjectReportExcel()">Exporter Excel</button><button class="btn primary" type="button" onclick="exportProjectReportPDF()">Exporter PDF</button></div>
+  <p id="reportMessage" class="meta" role="status"></p>
+ </div>
+ <div id="reportStats" class="stats section"></div>
+ <div class="section"><h3>Situation des projets</h3><div id="reportProjects" class="tablewrap"><div class="card muted">Chargement des données…</div></div></div>
+ <div class="section"><h3>Marchés et décomptes du mois</h3><div id="reportMarkets" class="tablewrap"><div class="card muted">Aucune donnée chargée.</div></div></div>
+ <div class="notice">Rapport de suivi interne généré à partir des données saisies. Il ne remplace pas les états officiels validés. Les données historiques mensuelles ne sont pas reconstituées : les avancements présentés correspondent à la situation actuelle.</div>
+</section>
+<div class="notice">Les projets sont chargés depuis Supabase. Accès réservé aux comptes authentifiés. Les autres modules restent en cours de développement.</div></main><footer class="footer">DPETLE — Province de Boulemane · Prototype de démonstration</footer>
+
+<div id="editModal" class="edit-modal" role="dialog" aria-modal="true" aria-labelledby="editHeading">
+ <div class="edit-panel">
+  <div class="row"><h2 id="editHeading" style="margin:0">Modifier le projet</h2><button class="btn" type="button" onclick="closeEdit()">✕</button></div>
+  <p class="muted">Modifiez les champs nécessaires. Vos changements ne seront enregistrés qu’après avoir appuyé sur « Enregistrer ».</p>
+  <form id="editForm" onsubmit="saveEdit(event)">
+   <div class="edit-grid">
+    <div class="edit-field"><label for="eCode">Code du projet *</label><input id="eCode" required></div>
+    <div class="edit-field"><label for="eTitle">Intitulé du projet *</label><input id="eTitle" required></div>
+    <div class="edit-field"><label for="eKm">Linéaire (km) *</label><input id="eKm" type="number" min="0.001" step="0.001" required></div>
+    <div class="edit-field"><label for="eAmount">Montant du marché (DH)</label><input id="eAmount" type="number" min="0" step="0.01" placeholder="Non renseigné"></div>
+    <div class="edit-field"><label for="ePhysical">Avancement physique (%)</label><input id="ePhysical" type="number" min="0" max="100" step="0.01" required></div>
+    <div class="edit-field"><label for="eFinancial">Avancement financier (%)</label><input id="eFinancial" type="number" min="0" max="100" step="0.01" required></div>
+    <div class="edit-field"><label for="eStart">Date de démarrage</label><input id="eStart" type="date"></div>
+    <div class="edit-field"><label for="eStatus">Statut</label><select id="eStatus"><option>En cours</option><option>Achevé</option><option>Arrêté</option></select></div>
+   </div>
+   <div id="editError" class="edit-error" role="alert"></div>
+   <div class="edit-actions"><button class="btn" type="button" onclick="closeEdit()">Annuler</button><button class="btn primary" id="saveEditBtn" type="submit">Enregistrer les modifications</button></div>
+  </form>
+ </div>
+</div>
+\n<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
+<script>
+const SUPABASE_URL = "https://ozfzytzazxefjwfrubmx.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_N6Rbzp1T6R74fS4eHAhg6Q_1Q0ylKuo";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let currentUser = null;
+let projects=[];
+let selectedProject=null;
+async function refreshProjects(){
+ if(!currentUser)return;
+ const {data,error}=await db.from("projects").select("*").order("created_at",{ascending:false});
+ if(error){setAuthMessage("Erreur de chargement : "+error.message);return;}
+ const base=data||[];
+ // Recalculer la situation financière de chaque projet à partir de ses marchés et décomptes payés.
+ const {data:marketRows,error:marketError}=await db.from('markets').select('id,project_id,amount,amount_basis,tva_rate');
+ if(marketError){setAuthMessage("Erreur de chargement des marchés : "+marketError.message);return;}
+ const ms=marketRows||[];
+ const ids=ms.map(m=>m.id);
+ let decs=[];
+ if(ids.length){
+  const {data:rows,error:decompteError}=await db.from('decomptes').select('market_id,amount_ttc,status').in('market_id',ids);
+  if(decompteError){setAuthMessage("Erreur de chargement des décomptes : "+decompteError.message);return;}
+  decs=rows||[];
+ }
+ const totals={};
+ ms.forEach(m=>{
+  if(!totals[m.project_id])totals[m.project_id]={amount:0,paid:0,count:0};
+  totals[m.project_id].amount+=marketAmountTTC(m);
+  totals[m.project_id].count++;
+  totals[m.project_id].paid+=decs.filter(d=>d.market_id===m.id&&d.status==='Payé').reduce((a,d)=>a+Number(d.amount_ttc||0),0);
+ });
+ projects=base.map(p=>{
+  const f=totals[p.id];
+  const amount=f&&f.count?f.amount:(p.contract_amount==null?null:Number(p.contract_amount));
+  const financial=f&&f.count&&f.amount>0?Math.min(100,f.paid/f.amount*100):Number(p.financial_progress||0);
+  return {id:p.id,code:p.code,name:p.title,km:p.length_km==null?"—":p.length_km+" km",
+   contract_amount:amount,budget:amount==null?"À renseigner":Number(amount).toLocaleString("fr-FR")+" DH TTC",
+   physical:Number(p.physical_progress||0),financial,start:p.start_date||"À définir",status:p.status||"En cours"};
+ });
+ render();
+}
+function setAuthMessage(t){document.getElementById("authMessage").textContent=t;}
+async function login(){const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;const {error}=await db.auth.signInWithPassword({email,password});if(error)setAuthMessage(error.message);}
+async function signup(){const email=document.getElementById("authEmail").value.trim(),password=document.getElementById("authPassword").value;if(password.length<6){setAuthMessage("Le mot de passe doit contenir au moins 6 caractères.");return;}const {error}=await db.auth.signUp({email,password});setAuthMessage(error?error.message:"Compte créé. Vérifiez votre e-mail si la confirmation est activée.");}
+async function logout(){await db.auth.signOut();}
+// IMPORTANT : ne jamais attendre des requêtes Supabase à l’intérieur de onAuthStateChange.
+// Cela peut bloquer le verrou d’authentification et empêcher le chargement des données.
+db.auth.onAuthStateChange((_event,session)=>{
+ currentUser=session?.user||null;
+ document.getElementById("authPanel").classList.toggle("hidden",!!currentUser);
+ document.getElementById("userBar").classList.toggle("hidden",!currentUser);
+ document.getElementById("userEmail").textContent=currentUser?currentUser.email:"";
+ document.getElementById("connectionBadge").textContent=currentUser?"CONNECTÉ":"NON CONNECTÉ";
+ if(currentUser){
+  queueMicrotask(async()=>{await refreshProjects();await loadDashboard();});
+ }else{
+  projects=[];render();resetDashboard();
+ }
+});
+// Vérification explicite de la session au chargement, notamment sur Safari/iPhone.
+(async()=>{
+ try{
+  const {data,error}=await db.auth.getSession();
+  if(error)throw error;
+  if(data?.session?.user && !currentUser){
+   currentUser=data.session.user;
+   document.getElementById("authPanel").classList.add("hidden");
+   document.getElementById("userBar").classList.remove("hidden");
+   document.getElementById("userEmail").textContent=currentUser.email||"";
+   document.getElementById("connectionBadge").textContent="CONNECTÉ";
+   await refreshProjects();
+   await loadDashboard();
+  }
+ }catch(e){console.error("Session DPETLE:",e);}
+})();
+
+function card(p){return '<article class="card project" onclick="detail(\''+p.id+'\')"><div class="row"><b>'+escapeHtml(p.code)+'</b><span class="pill">'+escapeHtml(p.status)+'</span></div><p>'+escapeHtml(p.name)+'</p><div class="meta">Avancement physique · '+p.physical+' %</div><div class="bar"><i style="width:'+Math.max(0,Math.min(100,p.physical))+'%"></i></div><div class="row meta"><span>'+escapeHtml(p.km)+'</span><b>'+escapeHtml(p.budget)+'</b></div></article>'}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){document.getElementById('dashProjects').innerHTML=projects.map(card).join('');document.getElementById('allProjects').innerHTML=projects.map(card).join('');document.getElementById('financeRows').innerHTML=projects.map(p=>'<tr><td>'+escapeHtml(p.code)+'</td><td>'+escapeHtml(p.budget)+'</td><td>'+p.financial+' %</td></tr>').join('');document.getElementById('count').textContent=String(projects.length).padStart(2,'0')}
+
+function fmtDH(v){return Number(v||0).toLocaleString('fr-FR',{maximumFractionDigits:2})+' DH';}
+function resetDashboard(){
+ ['dashBudget','dashPhysical','dashFinancial','dashMarketCount','dashPaid','dashDocs','dashStopped'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='—';});
+ const st=document.getElementById('dashStatus');if(st)st.textContent='Connectez-vous pour consulter les indicateurs.';
+ const mk=document.getElementById('dashMarkets');if(mk)mk.innerHTML='<div class="card muted">Aucune donnée chargée.</div>';
+}
+async function loadDashboard(){
+ if(!currentUser){resetDashboard();return;}
+ const status=document.getElementById('dashStatus');
+ if(status)status.textContent='Chargement des indicateurs…';
+ try{
+  const [marketResult,docResult]=await Promise.all([
+   db.from('markets').select('id,project_id,market_number,company,amount,amount_basis,tva_rate,status,start_date,duration_days').order('created_at',{ascending:false}),
+   db.from('project_documents').select('id')
+  ]);
+  if(marketResult.error)throw marketResult.error;
+  if(docResult.error)throw docResult.error;
+  const ms=marketResult.data||[];
+  marketsCache=ms;
+  const marketIds=ms.map(m=>m.id);
+  let decs=[];
+  if(marketIds.length){
+   const r=await db.from('decomptes').select('id,market_id,amount_ttc,status,decompte_date').in('market_id',marketIds);
+   if(r.error)throw r.error;
+   decs=r.data||[];
+  }
+  const count=projects.length;
+  const budget=ms.reduce((a,m)=>a+marketAmountTTC(m),0);
+  const avgP=count?projects.reduce((a,p)=>a+Number(p.physical||0),0)/count:0;
+  const paid=decs.filter(d=>d.status==='Payé').reduce((a,d)=>a+Number(d.amount_ttc||0),0);
+  // Calcul global pondéré : décomptes payés TTC / montant total des marchés.
+  // On n'utilise plus le pourcentage financier saisi manuellement dans la fiche projet.
+  const avgF=budget>0?Math.min(100,(paid/budget)*100):0;
+  const stopped=ms.filter(m=>(m.status||'').toLowerCase().includes('arrêt')).length;
+  const set=(id,val)=>{const e=document.getElementById(id);if(e)e.textContent=val;};
+  set('count',count);set('dashBudget',fmtDH(budget));set('dashPhysical',avgP.toLocaleString('fr-FR',{maximumFractionDigits:1})+' %');
+  set('dashFinancial',avgF.toLocaleString('fr-FR',{maximumFractionDigits:1})+' %');set('dashMarketCount',ms.length);
+  set('dashPaid',fmtDH(paid));set('dashDocs',(docResult.data||[]).length);set('dashStopped',stopped);
+  const statuses={};
+  projects.forEach(p=>{const k=p.status||'Non renseigné';statuses[k]=(statuses[k]||0)+1;});
+  const total=Math.max(count,1);
+  if(status)status.innerHTML=Object.entries(statuses).length?Object.entries(statuses).map(([k,v])=>'<div style="margin:10px 0"><div class="row"><b>'+escapeHtml(k)+'</b><span>'+v+' projet(s) · '+Math.round(v/total*100)+' %</span></div><div class="bar"><i style="width:'+Math.round(v/total*100)+'%"></i></div></div>').join(''):'Aucun projet enregistré.';
+  const host=document.getElementById('dashMarkets');
+  if(host){
+   if(!ms.length)host.innerHTML='<div class="card muted">Aucun marché enregistré.</div>';
+   else host.innerHTML='<table><thead><tr><th>Marché</th><th>Projet</th><th>Entreprise</th><th>Montant</th><th>Statut</th></tr></thead><tbody>'+ms.slice(0,8).map(m=>{
+    const pr=projects.find(p=>p.id===m.project_id);
+    return '<tr><td>'+escapeHtml(m.market_number||'—')+'</td><td>'+escapeHtml(pr?pr.code:'—')+'</td><td>'+escapeHtml(m.company||'—')+'</td><td>'+fmtDH(m.amount)+'</td><td>'+escapeHtml(m.status||'Non renseigné')+'</td></tr>';
+   }).join('')+'</tbody></table>';
+  }
+ }catch(e){
+  const msg='Erreur de chargement du tableau de bord : '+(e.message||e);
+  if(status)status.textContent=msg;
+  const host=document.getElementById('dashMarkets');
+  if(host)host.innerHTML='<div class="card muted">'+escapeHtml(msg)+'</div>' ;
+  console.error(msg,e);
+ }
+}
+
+function toggleSidebar(){document.body.classList.toggle('sidebar-open')}function closeSidebar(){document.body.classList.remove('sidebar-open')}
+function show(id){closeSidebar();if(id==='markets'&&currentUser)loadMarkets();if(id==='finance'&&currentUser)loadFinance();if(id==='attachments'&&currentUser)loadAttachments();if(id==='work'&&currentUser)loadWorkProgress();if(id==='docs'&&currentUser)loadProjectDocuments();if(id==='reports'&&currentUser)loadProjectReport();['dashboard','projects','markets','finance','attachments','work','docs','reports','detail'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+function detail(id){let p=projects.find(x=>x.id===id);if(!p)return;selectedProject=p;document.getElementById('dTitle').textContent='Fiche projet — '+p.code;document.getElementById('dName').textContent=p.name;document.getElementById('dKm').textContent=p.km;document.getElementById('dBudget').textContent=p.budget;document.getElementById('dStart').textContent=p.start;document.getElementById('dPhysical').textContent=p.physical+' %';document.getElementById('dFinancial').textContent=p.financial+' %';document.getElementById('dPhysicalBar').style.width=p.physical+'%';document.getElementById('dFinancialBar').style.width=p.financial+'%';show('detail')}
+let currentReportData=null;
+function reportMessage(t,isError=false){const el=document.getElementById('reportMessage');if(el){el.textContent=t;el.style.color=isError?'#b42318':'#18794e';}}
+function fillReportProjectSelect(){const el=document.getElementById('reportProject');if(!el)return;const prev=el.value;el.innerHTML='<option value="">Tous les projets</option>'+projects.map(p=>'<option value="'+escapeHtml(p.id)+'">'+escapeHtml(p.code+' — '+p.name)+'</option>').join('');if(prev)el.value=prev;}
+function reportMonthBounds(value){if(!value)return {start:null,end:null};const [y,m]=value.split('-').map(Number);const start=`${y}-${String(m).padStart(2,'0')}-01`;const next=new Date(y,m,1);const end=`${next.getFullYear()}-${String(next.getMonth()+1).padStart(2,'0')}-01`;return {start,end};}
+async function loadProjectReport(){
+ if(!currentUser)return;
+ const hostP=document.getElementById('reportProjects'),hostM=document.getElementById('reportMarkets');
+ hostP.innerHTML='<div class="card muted">Chargement du rapport…</div>';hostM.innerHTML='';
+ try{
+  fillReportProjectSelect();
+  const monthEl=document.getElementById('reportMonth');if(!monthEl.value)monthEl.value=new Date().toISOString().slice(0,7);
+  if(!marketsCache.length)await loadMarkets();
+  const projectId=document.getElementById('reportProject').value;
+  const selectedProjects=projectId?projects.filter(p=>p.id===projectId):projects;
+  const selectedIds=selectedProjects.map(p=>p.id);
+  const markets=marketsCache.filter(m=>selectedIds.includes(m.project_id));
+  const marketIds=markets.map(m=>m.id);
+  let decs=[];
+  if(marketIds.length){const {data,error}=await db.from('decomptes').select('*').in('market_id',marketIds).order('decompte_date',{ascending:true});if(error)throw error;decs=data||[];}
+  let docsQuery=db.from('project_documents').select('id,project_id,market_id,category,title,document_date');
+  const {data:docs,error:docsError}=await docsQuery;if(docsError)throw docsError;
+  const relatedDocs=(docs||[]).filter(d=>selectedIds.includes(d.project_id)||marketIds.includes(d.market_id));
+  const {start,end}=reportMonthBounds(monthEl.value);
+  const monthDecs=decs.filter(d=>d.decompte_date&&(!start||d.decompte_date>=start)&&(!end||d.decompte_date<end));
+  const paidMonth=monthDecs.filter(d=>d.status==='Payé').reduce((a,d)=>a+Number(d.amount_ttc||0),0);
+  const paidAll=decs.filter(d=>d.status==='Payé').reduce((a,d)=>a+Number(d.amount_ttc||0),0);
+  const marketAmount=markets.reduce((a,m)=>a+marketAmountTTC(m),0);
+  const avgPhysical=selectedProjects.length?selectedProjects.reduce((a,p)=>a+Number(p.physical||0),0)/selectedProjects.length:0;
+  const completed=selectedProjects.filter(p=>p.status==='Achevé').length;
+  const inProgress=selectedProjects.filter(p=>p.status==='En cours').length;
+  const stopped=selectedProjects.filter(p=>p.status==='Arrêté').length;
+  const financial=marketAmount>0?Math.min(100,paidAll/marketAmount*100):0;
+  currentReportData={projects:selectedProjects,markets,decomptes:decs,monthDecs,docs:relatedDocs,month:monthEl.value,paidMonth,paidAll,marketAmount,avgPhysical,financial,completed,inProgress,stopped};
+  document.getElementById('reportStats').innerHTML=[['Projets concernés',selectedProjects.length],['Avancement physique moyen',avgPhysical.toFixed(1)+' %'],['Décomptes payés ce mois',money(paidMonth)],['Documents liés',relatedDocs.length]].map(x=>'<div class="card stat"><label>'+x[0]+'</label><b>'+x[1]+'</b></div>').join('');
+  hostP.innerHTML=selectedProjects.length?'<table><thead><tr><th>Projet</th><th>Statut</th><th>Linéaire</th><th>Avancement physique</th><th>Avancement financier saisi</th><th>Marchés</th><th>Documents</th></tr></thead><tbody>'+selectedProjects.map(p=>{const pm=markets.filter(m=>m.project_id===p.id);const pd=relatedDocs.filter(d=>d.project_id===p.id||pm.some(m=>m.id===d.market_id));return '<tr><td><b>'+escapeHtml(p.code)+'</b><br>'+escapeHtml(p.name)+'</td><td>'+escapeHtml(p.status)+'</td><td>'+escapeHtml(p.km)+'</td><td>'+Number(p.physical||0).toFixed(1)+' %</td><td>'+Number(p.financial||0).toFixed(1)+' %</td><td>'+pm.length+'</td><td>'+pd.length+'</td></tr>';}).join('')+'</tbody></table>':'<div class="card muted">Aucun projet trouvé.</div>';
+  hostM.innerHTML=markets.length?'<table><thead><tr><th>Marché</th><th>Projet</th><th>Entreprise</th><th>Montant</th><th>Décomptes du mois (TTC)</th><th>Payé ce mois (TTC)</th></tr></thead><tbody>'+markets.map(m=>{const md=monthDecs.filter(d=>d.market_id===m.id);const paid=md.filter(d=>d.status==='Payé').reduce((a,d)=>a+Number(d.amount_ttc||0),0);return '<tr><td>'+escapeHtml(m.market_number)+'</td><td>'+escapeHtml(projects.find(p=>p.id===m.project_id)?.code||'—')+'</td><td>'+escapeHtml(m.company||'—')+'</td><td>'+money(m.amount)+'</td><td>'+money(md.reduce((a,d)=>a+Number(d.amount_ttc||0),0))+'</td><td>'+money(paid)+'</td></tr>';}).join('')+'</tbody></table>':'<div class="card muted">Aucun marché associé aux projets sélectionnés.</div>';
+  reportMessage('Rapport actualisé à partir des données enregistrées.');
+ }catch(e){hostP.innerHTML='<div class="card muted">Erreur : '+escapeHtml(e.message||e)+'</div>';reportMessage('Impossible de générer le rapport : '+(e.message||e),true);}
+}
+function reportExportRows(){if(!currentReportData)throw new Error('Actualisez le rapport avant l’export.');const d=currentReportData;return d;}
+function exportProjectReportExcel(){try{const d=reportExportRows();const rows=[['RAPPORT DE SUIVI — DPETLE'],['Période',d.month],[],['SITUATION DES PROJETS'],['Code','Projet','Statut','Linéaire','Avancement physique (%)','Avancement financier saisi (%)'],...d.projects.map(p=>[p.code,p.name,p.status,p.km,p.physical,p.financial]),[],['MARCHÉS ET DÉCOMPTES DU MOIS'],['Marché','Entreprise','Montant marché (DH)','N° décompte','Date','HT (DH)','TTC (DH)','État'],...d.markets.flatMap(m=>{const rr=d.monthDecs.filter(x=>x.market_id===m.id);return rr.length?rr.map(x=>[m.market_number,m.company||'',Number(m.amount||0),x.decompte_number,x.decompte_date||'',Number(x.amount_ht||0),Number(x.amount_ttc||0),x.status]):[[m.market_number,m.company||'',Number(m.amount||0),'','','','','Aucun décompte ce mois']]}),[],['Indicateurs'],['Avancement physique moyen (%)',Number(d.avgPhysical.toFixed(2))],['Montant des marchés (DH)',d.marketAmount],['Décomptes payés cumulés TTC (DH)',d.paidAll],['Décomptes payés ce mois TTC (DH)',d.paidMonth],['Documents liés',d.docs.length]];const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:25},{wch:45},{wch:22},{wch:20},{wch:25},{wch:25},{wch:20},{wch:24}];XLSX.utils.book_append_sheet(wb,ws,'Rapport DPETLE');XLSX.writeFile(wb,'DPETLE_Rapport_'+d.month+'.xlsx');reportMessage('Rapport Excel généré avec succès.');}catch(e){reportMessage('Export Excel impossible : '+e.message,true);}}
+function exportProjectReportPDF(){try{const d=reportExportRows();if(!window.jspdf?.jsPDF)throw new Error('Bibliothèque PDF indisponible. Rechargez la page.');const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('RAPPORT DE SUIVI DES PROJETS ROUTIERS',14,15);doc.setFont('helvetica','normal');doc.setFontSize(10);doc.text('DPETLE — Province de Boulemane | Période : '+d.month,14,22);doc.autoTable({startY:28,head:[['Code','Projet','Statut','Linéaire','Physique (%)','Financier saisi (%)']],body:d.projects.map(p=>[p.code,p.name,p.status,p.km,String(p.physical),String(p.financial)]),styles:{fontSize:8,cellPadding:2},headStyles:{fillColor:[31,78,121]}});let y=doc.lastAutoTable.finalY+8;if(y>175){doc.addPage();y=18;}doc.setFont('helvetica','bold');doc.text('MARCHÉS ET DÉCOMPTES DU MOIS',14,y);const marketRows=d.markets.flatMap(m=>{const rr=d.monthDecs.filter(x=>x.market_id===m.id);return rr.length?rr.map(x=>[m.market_number,m.company||'',money(m.amount),x.decompte_number,x.decompte_date||'',money(x.amount_ttc),x.status]):[[m.market_number,m.company||'',money(m.amount),'—','—','—','Aucun décompte']];});doc.autoTable({startY:y+4,head:[['Marché','Entreprise','Montant','Décompte','Date','TTC','État']],body:marketRows,styles:{fontSize:7,cellPadding:2},headStyles:{fillColor:[31,78,121]}});y=doc.lastAutoTable.finalY+9;if(y>180){doc.addPage();y=18;}doc.setFontSize(9);doc.text('Avancement physique moyen : '+d.avgPhysical.toFixed(1)+' %',14,y);doc.text('Décomptes payés ce mois : '+money(d.paidMonth),105,y);doc.text('Documents liés : '+d.docs.length,210,y);doc.save('DPETLE_Rapport_'+d.month+'.pdf');reportMessage('Rapport PDF généré avec succès.');}catch(e){reportMessage('Export PDF impossible : '+e.message,true);}}
+
+function editProject(){
+ if(!selectedProject)return;
+ const p=selectedProject;
+ document.getElementById('eCode').value=p.code||'';
+ document.getElementById('eTitle').value=p.name||'';
+ document.getElementById('eKm').value=parseFloat(p.km)||'';
+ document.getElementById('eAmount').value=p.contract_amount??'';
+ document.getElementById('ePhysical').value=p.physical??0;
+ document.getElementById('eFinancial').value=p.financial??0;
+ document.getElementById('eStart').value=p.start==='À définir'?'':p.start;
+ document.getElementById('eStatus').value=p.status||'En cours';
+ document.getElementById('editError').textContent='';
+ document.getElementById('editModal').classList.add('open');
+}
+function closeEdit(){document.getElementById('editModal').classList.remove('open');}
+async function saveEdit(event){
+ event.preventDefault();
+ const values={
+  code:document.getElementById('eCode').value.trim(),
+  title:document.getElementById('eTitle').value.trim(),
+  length_km:Number(document.getElementById('eKm').value),
+  contract_amount:document.getElementById('eAmount').value.trim()===''?null:Number(document.getElementById('eAmount').value),
+  physical_progress:Number(document.getElementById('ePhysical').value),
+  financial_progress:Number(document.getElementById('eFinancial').value),
+  start_date:document.getElementById('eStart').value||null,
+  status:document.getElementById('eStatus').value
+ };
+ const err=document.getElementById('editError');
+ if(!values.code||!values.title){err.textContent='Le code et l’intitulé sont obligatoires.';return;}
+ if(!Number.isFinite(values.length_km)||values.length_km<=0){err.textContent='Le linéaire doit être supérieur à zéro.';return;}
+ if(values.contract_amount!==null&&(!Number.isFinite(values.contract_amount)||values.contract_amount<0)){err.textContent='Le montant doit être un nombre positif.';return;}
+ if(!Number.isFinite(values.physical_progress)||values.physical_progress<0||values.physical_progress>100||!Number.isFinite(values.financial_progress)||values.financial_progress<0||values.financial_progress>100){err.textContent='Les avancements doivent être compris entre 0 et 100 %.';return;}
+ const btn=document.getElementById('saveEditBtn');btn.disabled=true;btn.textContent='Enregistrement…';
+ const {error}=await db.from('projects').update(values).eq('id',selectedProject.id);
+ btn.disabled=false;btn.textContent='Enregistrer les modifications';
+ if(error){err.textContent='Erreur : '+error.message+' — vos saisies sont conservées, vous pouvez corriger et réessayer.';return;}
+ const id=selectedProject.id;closeEdit();await refreshProjects();const updated=projects.find(p=>p.id===id);if(updated)detail(updated.id);
+}
+async function updateProject(values){if(!values.code||!values.title||!Number.isFinite(values.length_km)||values.length_km<=0||(values.contract_amount!==null&&(!Number.isFinite(values.contract_amount)||values.contract_amount<0))||!Number.isFinite(values.physical_progress)||values.physical_progress<0||values.physical_progress>100||!Number.isFinite(values.financial_progress)||values.financial_progress<0||values.financial_progress>100){alert('Vérifiez le code, l’intitulé, le linéaire, le montant et les pourcentages (0 à 100).');return}if(values.start_date&&!/^\d{4}-\d{2}-\d{2}$/.test(values.start_date)){alert('La date doit être au format AAAA-MM-JJ.');return}const {error}=await db.from('projects').update(values).eq('id',selectedProject.id);if(error){alert('Erreur de modification : '+error.message);return}const id=selectedProject.id;await refreshProjects();let updated=projects.find(p=>p.id===id);if(updated)detail(updated.id);alert('Projet modifié avec succès.')}
+async function deleteProject(){if(!selectedProject)return;if(!confirm('Confirmer la suppression du projet '+selectedProject.code+' ? Cette action est définitive.'))return;const {error}=await db.from('projects').delete().eq('id',selectedProject.id);if(error){alert('Erreur de suppression : '+error.message);return}selectedProject=null;await refreshProjects();show('projects');alert('Projet supprimé.')}
+function newProject(){document.getElementById('newProjectBox').classList.remove('hidden')}
+async function addProject(){if(!currentUser){alert('Connectez-vous pour ajouter un projet.');return}let code=document.getElementById('newCode').value.trim(),title=document.getElementById('newName').value.trim(),length_km=Number(document.getElementById('newKm').value);if(!code||!title||!length_km){alert('Veuillez renseigner le code, l’intitulé et le linéaire.');return}const {error}=await db.from('projects').insert({code,title,length_km,status:'En cours',physical_progress:0,financial_progress:0});if(error){alert('Erreur : '+error.message);return}await refreshProjects();document.getElementById('newProjectBox').classList.add('hidden');document.getElementById('newCode').value='';document.getElementById('newName').value='';document.getElementById('newKm').value=''}
+let marketsCache=[];
+let activeMarket=null;
+let editingMarketId=null;
+let editingBoqId=null;
+
+function money(v){return Number(v||0).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2})+' DH';}
+function marketAmountTTC(m){const amount=Number(m?.amount||0);return m?.amount_basis==='HT'?amount*(1+Number(m?.tva_rate??20)/100):amount;}
+function marketMessage(t,isError=false){const el=document.getElementById('marketMessage');el.textContent=t;el.className=isError?'notice':'notice';}
+function fillProjectSelect(selected=''){
+ const sel=document.getElementById('mProject');
+ sel.innerHTML=projects.map(p=>'<option value="'+escapeHtml(p.id)+'">'+escapeHtml(p.code+' — '+p.name)+'</option>').join('');
+ if(selected)sel.value=selected;
+}
+async function loadMarkets(){
+ if(!currentUser)return;
+ marketMessage('Chargement des marchés…');
+ const {data,error}=await db.from('markets').select('*, projects(code,title)').order('created_at',{ascending:false});
+ if(error){marketMessage('Erreur de chargement : '+error.message,true);return;}
+ marketsCache=data||[];
+ renderMarkets();
+ marketMessage(marketsCache.length+' marché(s) enregistré(s) dans Supabase.');
+}
+function renderMarkets(){
+ const host=document.getElementById('marketsList');
+ if(!marketsCache.length){host.innerHTML='<div class="card muted">Aucun marché enregistré. Cliquez sur « Nouveau marché » pour commencer.</div>';return;}
+ host.innerHTML=marketsCache.map(m=>{
+  const project=projects.find(p=>p.id===m.project_id);
+  const projectName=project?project.code+' — '+project.name:(m.projects?.code||'Projet');
+  return '<article class="card section"><div class="row"><div><b>'+escapeHtml(m.market_number)+'</b><div class="meta">'+escapeHtml(projectName)+'</div></div><span class="pill">'+escapeHtml(m.status||'En cours')+'</span></div><div class="detailgrid section"><div class="detailbox"><span>Entreprise</span><b>'+escapeHtml(m.company||'À renseigner')+'</b></div><div class="detailbox"><span>Montant saisi ('+escapeHtml(m.amount_basis||'TTC')+')</span><b>'+money(m.amount)+'</b></div><div class="detailbox"><span>Montant de référence TTC</span><b>'+money(marketAmountTTC(m))+'</b></div><div class="detailbox"><span>Délai</span><b>'+escapeHtml(m.duration_days??'À renseigner')+' jours</b></div><div class="detailbox"><span>Démarrage</span><b>'+escapeHtml(m.start_date||'À définir')+'</b></div></div><div class="actions"><button class="btn primary" onclick="openBoq(\''+m.id+'\')">Bordereau des prix</button><button class="btn" onclick="editMarket(\''+m.id+'\')">Modifier</button><button class="btn" style="color:#b42318" onclick="removeMarket(\''+m.id+'\')">Supprimer</button></div></article>';
+ }).join('');
+}
+function openMarketForm(){
+ if(!projects.length){marketMessage('Créez d’abord un projet avant d’ajouter un marché.',true);return;}
+ editingMarketId=null;document.getElementById('marketForm').reset();document.getElementById('mAmountBasis').value='TTC';document.getElementById('mTvaRate').value='20';fillProjectSelect();
+ document.getElementById('marketFormTitle').textContent='Nouveau marché';
+ document.getElementById('marketFormError').textContent='';
+ document.getElementById('marketEditor').classList.remove('hidden');
+ document.getElementById('marketEditor').scrollIntoView({behavior:'smooth'});
+}
+function closeMarketForm(){document.getElementById('marketEditor').classList.add('hidden');}
+function editMarket(id){
+ const m=marketsCache.find(x=>x.id===id);if(!m)return;editingMarketId=id;
+ fillProjectSelect(m.project_id);
+ document.getElementById('mNumber').value=m.market_number||'';
+ document.getElementById('mCompany').value=m.company||'';
+ document.getElementById('mAmount').value=m.amount??'';
+ document.getElementById('mAmountBasis').value=m.amount_basis||'TTC';
+ document.getElementById('mTvaRate').value=m.tva_rate??20;
+ document.getElementById('mDuration').value=m.duration_days??'';
+ document.getElementById('mOrderDate').value=m.order_service_date||'';
+ document.getElementById('mStartDate').value=m.start_date||'';
+ document.getElementById('mStatus').value=m.status||'En cours';
+ document.getElementById('marketFormTitle').textContent='Modifier le marché';
+ document.getElementById('marketFormError').textContent='';
+ document.getElementById('marketEditor').classList.remove('hidden');
+ document.getElementById('marketEditor').scrollIntoView({behavior:'smooth'});
+}
+async function saveMarket(e){
+ e.preventDefault();
+ const amount=document.getElementById('mAmount').value;
+ const duration=document.getElementById('mDuration').value;
+ const tvaRate=Number(document.getElementById('mTvaRate').value||0);
+ const values={project_id:document.getElementById('mProject').value,market_number:document.getElementById('mNumber').value.trim(),company:document.getElementById('mCompany').value.trim()||null,amount:amount===''?null:Number(amount),amount_basis:document.getElementById('mAmountBasis').value,tva_rate:tvaRate,duration_days:duration===''?null:Number(duration),order_service_date:document.getElementById('mOrderDate').value||null,start_date:document.getElementById('mStartDate').value||null,status:document.getElementById('mStatus').value};
+ const err=document.getElementById('marketFormError');
+ if(!values.project_id||!values.market_number){err.textContent='Sélectionnez un projet et renseignez le numéro du marché.';return;}
+ if(values.amount!==null&&(!Number.isFinite(values.amount)||values.amount<0)){err.textContent='Le montant doit être positif.';return;}
+ if(!Number.isFinite(tvaRate)||tvaRate<0||tvaRate>100){err.textContent='Le taux de TVA doit être compris entre 0 et 100 %.';return;}
+ if(values.duration_days!==null&&(!Number.isInteger(values.duration_days)||values.duration_days<1)){err.textContent='Le délai doit être un nombre entier positif.';return;}
+ const btn=document.getElementById('marketSaveBtn');btn.disabled=true;btn.textContent='Enregistrement…';
+ const result=editingMarketId?await db.from('markets').update(values).eq('id',editingMarketId):await db.from('markets').insert(values);
+ btn.disabled=false;btn.textContent='Enregistrer le marché';
+ if(result.error){err.textContent='Erreur : '+result.error.message+' — vos saisies sont conservées.';return;}
+ closeMarketForm();await loadMarkets();
+}
+async function removeMarket(id){
+ const m=marketsCache.find(x=>x.id===id);if(!m||!confirm('Supprimer le marché '+m.market_number+' et tous ses articles BOQ ?'))return;
+ const {error}=await db.from('markets').delete().eq('id',id);
+ if(error){marketMessage('Erreur de suppression : '+error.message,true);return;}
+ if(activeMarket===id)closeBoq();await loadMarkets();
+}
+async function openBoq(id){
+ activeMarket=id;editingBoqId=null;const m=marketsCache.find(x=>x.id===id);if(!m)return;
+ document.getElementById('boqTitle').textContent='Bordereau des prix — '+m.market_number;
+ resetBoqForm();document.getElementById('boqEditor').classList.remove('hidden');
+ document.getElementById('boqEditor').scrollIntoView({behavior:'smooth'});await loadBoq();
+}
+function closeBoq(){document.getElementById('boqEditor').classList.add('hidden');activeMarket=null;}
+function resetBoqForm(){
+ editingBoqId=null;
+ document.getElementById('boqForm').reset();
+ document.getElementById('bQuantity').value='0';
+ document.getElementById('bPrice').value='0';
+ document.getElementById('boqError').textContent='Saisie annulée. Aucune donnée enregistrée n’a été supprimée.';
+ document.getElementById('boqSaveBtn').textContent="Ajouter l'article";
+ updateBoqTotal();
+}
+function updateBoqTotal(){const q=Number(document.getElementById('bQuantity').value||0),p=Number(document.getElementById('bPrice').value||0);document.getElementById('boqLineTotal').textContent=money(q*p);}
+document.getElementById('bQuantity').addEventListener('input',updateBoqTotal);
+document.getElementById('bPrice').addEventListener('input',updateBoqTotal);
+async function saveTVARate(){
+ const input=document.getElementById('boqTVA');const rate=Number(input.value);const msg=document.getElementById('tvaSaveMessage');
+ if(!Number.isFinite(rate)||rate<0||rate>100){msg.textContent='La TVA doit être comprise entre 0 et 100 %.';return;}
+ const {error}=await db.from('markets').update({tva_rate:rate}).eq('id',activeMarket);
+ if(error){msg.textContent='Impossible d’enregistrer la TVA : '+error.message;return;}
+ const m=marketsCache.find(x=>x.id===activeMarket);if(m)m.tva_rate=rate;
+ msg.textContent='Taux de TVA enregistré.';
+ await loadBoq();
+}
+async function loadBoq(){
+ if(!activeMarket)return;const {data,error}=await db.from('market_items').select('*').eq('market_id',activeMarket).order('item_number');
+ const host=document.getElementById('boqTable');
+ if(error){host.innerHTML='<p class="edit-error">Erreur : '+escapeHtml(error.message)+'</p>';return;}
+ const rows=data||[];const total=rows.reduce((s,x)=>s+Number(x.quantity||0)*Number(x.unit_price||0),0);
+ const market=marketsCache.find(x=>x.id===activeMarket);const rate=Number(market?.tva_rate??20);const vat=total*rate/100;const ttc=total+vat;
+ document.getElementById('boqTVA').value=rate;
+ host.innerHTML='<div class="tablewrap"><table><thead><tr><th>N°</th><th>Désignation</th><th>Unité</th><th>Qté</th><th>PU (DH)</th><th>Montant (DH)</th><th>Actions</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+escapeHtml(x.item_number)+'</td><td>'+escapeHtml(x.designation)+'</td><td>'+escapeHtml(x.unit||'—')+'</td><td>'+escapeHtml(x.quantity)+'</td><td>'+money(x.unit_price)+'</td><td>'+money(Number(x.quantity||0)*Number(x.unit_price||0))+'</td><td><button class="btn" onclick="editBoqItem(\''+x.id+'\')">Modifier</button> <button class="btn" onclick="deleteBoqItem(\''+x.id+'\')">Supprimer</button></td></tr>').join('')+'</tbody></table></div><div class="section"><div class="row"><b>Total HT</b><b>'+money(total)+'</b></div><div class="row"><b>TVA ('+rate.toLocaleString('fr-FR')+' %)</b><b>'+money(vat)+'</b></div><div class="row"><b>Total TTC</b><b>'+money(ttc)+'</b></div></div>';
+}
+
+let pendingBoqImport=[];
+function normalizeHeader(v){return String(v??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');}
+function parseImportNumber(v){
+ if(typeof v==='number')return v;
+ let x=String(v??'').trim().replace(/\s/g,'').replace(/[^\d,.-]/g,'');
+ if(x.includes(',')&&x.includes('.')){if(x.lastIndexOf(',')>x.lastIndexOf('.'))x=x.replace(/\./g,'').replace(',','.');else x=x.replace(/,/g,'');}
+ else x=x.replace(',','.');
+ return x===''?0:Number(x);
+}
+async function previewBoqExcel(event){
+ const file=event.target.files?.[0];pendingBoqImport=[];
+ const status=document.getElementById('boqImportStatus'),preview=document.getElementById('boqImportPreview'),btn=document.getElementById('boqImportBtn');
+ status.textContent='';preview.innerHTML='';btn.disabled=true;
+ if(!file)return;
+ try{
+  const buffer=await file.arrayBuffer();const workbook=XLSX.read(buffer,{type:'array'});const sheet=workbook.Sheets[workbook.SheetNames[0]];
+  const raw=XLSX.utils.sheet_to_json(sheet,{header:1,defval:'',raw:true});
+  if(raw.length<2)throw new Error('Le fichier doit contenir une ligne d’en-tête et au moins une ligne de données.');
+  const headers=raw[0].map(normalizeHeader);
+  const find=(aliases)=>headers.findIndex(h=>aliases.includes(h));
+  const ix={number:find(['nprix','numero','numero prix','n','prix']),designation:find(['designation','libelle','description']),unit:find(['unite','unit']),quantity:find(['quantite','qte','qty']),price:find(['prixunitaire','pu','prixunit'])};
+  if(ix.number<0||ix.designation<0)throw new Error('Colonnes obligatoires introuvables : N° prix et Désignation. Vérifiez la première ligne.');
+  pendingBoqImport=raw.slice(1).filter(r=>String(r[ix.number]??'').trim()||String(r[ix.designation]??'').trim()).map(r=>({
+   market_id:activeMarket,item_number:String(r[ix.number]??'').trim(),designation:String(r[ix.designation]??'').trim(),
+   unit:ix.unit>=0?String(r[ix.unit]??'').trim()||null:null,
+   quantity:ix.quantity>=0?parseImportNumber(r[ix.quantity]):0,
+   unit_price:ix.price>=0?parseImportNumber(r[ix.price]):0
+  }));
+  const invalid=pendingBoqImport.filter(x=>!x.item_number||!x.designation||!Number.isFinite(x.quantity)||x.quantity<0||!Number.isFinite(x.unit_price)||x.unit_price<0);
+  if(!pendingBoqImport.length)throw new Error('Aucune ligne exploitable dans le fichier.');
+  if(invalid.length)throw new Error(invalid.length+' ligne(s) invalide(s). Corrigez le fichier Excel puis réessayez.');
+  preview.innerHTML='<p><b>'+pendingBoqImport.length+' ligne(s) détectée(s).</b> Vérifiez l’aperçu avant import.</p><div class="tablewrap"><table><thead><tr><th>N°</th><th>Désignation</th><th>Unité</th><th>Qté</th><th>PU</th></tr></thead><tbody>'+pendingBoqImport.slice(0,8).map(x=>'<tr><td>'+escapeHtml(x.item_number)+'</td><td>'+escapeHtml(x.designation)+'</td><td>'+escapeHtml(x.unit||'—')+'</td><td>'+x.quantity+'</td><td>'+money(x.unit_price)+'</td></tr>').join('')+'</tbody></table></div>'+(pendingBoqImport.length>8?'<p class="muted">Aperçu des 8 premières lignes.</p>':'');
+  btn.disabled=false;status.textContent='Fichier lu avec succès. Aucun article n’a encore été enregistré.';
+ }catch(err){status.textContent='Import impossible : '+err.message;pendingBoqImport=[];btn.disabled=true;}
+}
+async function importBoqExcel(){
+ if(!activeMarket||!pendingBoqImport.length)return;
+ const btn=document.getElementById('boqImportBtn'),status=document.getElementById('boqImportStatus');
+ if(!confirm('Importer '+pendingBoqImport.length+' article(s) dans le bordereau de ce marché ? Les articles existants seront conservés.'))return;
+ btn.disabled=true;btn.textContent='Importation…';
+ let error=null;
+ for(let i=0;i<pendingBoqImport.length;i+=100){
+  const batch=pendingBoqImport.slice(i,i+100);
+  const result=await db.from('market_items').insert(batch);
+  if(result.error){error=result.error;break;}
+ }
+ btn.textContent='Importer les lignes dans ce marché';btn.disabled=false;
+ if(error){status.textContent='Erreur pendant l’import : '+error.message+'. Les lots déjà importés restent enregistrés. Vérifiez le bordereau avant de relancer pour éviter les doublons.';return;}
+ const count=pendingBoqImport.length;pendingBoqImport=[];document.getElementById('boqExcelFile').value='';document.getElementById('boqImportPreview').innerHTML='';status.textContent=count+' article(s) importé(s) avec succès.';
+ await loadBoq();
+}
+
+async function getBoqExportData(){
+ if(!activeMarket)throw new Error('Ouvrez d’abord le bordereau d’un marché.');
+ const {data,error}=await db.from('market_items').select('*').eq('market_id',activeMarket).order('item_number');
+ if(error)throw error;
+ const market=marketsCache.find(x=>x.id===activeMarket)||{};
+ const project=projects.find(x=>x.id===market.project_id)||{};
+ const rows=data||[];
+ const total=rows.reduce((sum,x)=>sum+Number(x.quantity||0)*Number(x.unit_price||0),0);
+ const rate=Number(market.tva_rate??20),vat=total*rate/100;
+ return {market,project,rows,total,rate,vat,ttc:total+vat};
+}
+function exportStatus(message,isError=false){
+ const el=document.getElementById('boqExportStatus');
+ if(el){el.textContent=message;el.style.color=isError?'#b42318':'#18794e';}
+}
+async function exportBoqExcel(){
+ try{
+  const d=await getBoqExportData();
+  const data=[['BORDEREAU DES PRIX — DPETLE'],['Marché',d.market.market_number||''],['Projet',d.project.code||d.market.projects?.code||''],['Entreprise',d.market.company||''],[],['N° prix','Désignation','Unité','Quantité','Prix unitaire (DH)','Montant (DH)']];
+  d.rows.forEach(x=>data.push([x.item_number,x.designation,x.unit||'',Number(x.quantity||0),Number(x.unit_price||0),Number(x.quantity||0)*Number(x.unit_price||0)]));
+  data.push([],['','','','','Total HT',d.total],['','','','','TVA (%)',d.rate],['','','','','Montant TVA',d.vat],['','','','','Total TTC',d.ttc]);
+  const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(data);
+  ws['!cols']=[{wch:14},{wch:48},{wch:14},{wch:16},{wch:22},{wch:22}];
+  XLSX.utils.book_append_sheet(wb,ws,'Bordereau des prix');
+  const safe=(d.market.market_number||'marche').toString().replace(/[^a-z0-9_-]/gi,'_');
+  XLSX.writeFile(wb,'DPETLE_BOQ_'+safe+'.xlsx');
+  exportStatus('Fichier Excel généré avec succès.');
+ }catch(e){exportStatus('Export Excel impossible : '+(e.message||e),true);}
+}
+async function exportBoqPDF(){
+ try{
+  const d=await getBoqExportData();
+  if(!window.jspdf?.jsPDF)throw new Error('La bibliothèque PDF ne s’est pas chargée. Vérifiez votre connexion puis rechargez la page.');
+  const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+  doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('BORDEREAU DES PRIX',14,16);
+  doc.setFont('helvetica','normal');doc.setFontSize(10);
+  doc.text('DPETLE — Province de Boulemane',14,23);
+  doc.text('Marché : '+(d.market.market_number||''),14,31);
+  doc.text('Projet : '+(d.project.code||d.market.projects?.code||''),14,37);
+  const body=d.rows.map(x=>[String(x.item_number??''),String(x.designation??''),String(x.unit||''),Number(x.quantity||0).toLocaleString('fr-FR'),Number(x.unit_price||0).toLocaleString('fr-FR',{minimumFractionDigits:2}), (Number(x.quantity||0)*Number(x.unit_price||0)).toLocaleString('fr-FR',{minimumFractionDigits:2})]);
+  doc.autoTable({startY:43,head:[['N° prix','Désignation','Unité','Quantité','PU (DH)','Montant (DH)']],body,styles:{fontSize:8,cellPadding:2},headStyles:{fillColor:[31,78,121]},columnStyles:{0:{cellWidth:20},1:{cellWidth:105}}});
+  let y=doc.lastAutoTable.finalY+9;
+  if(y>175){doc.addPage();y=20;}
+  doc.setFont('helvetica','bold');doc.setFontSize(10);
+  doc.text('Total HT : '+d.total.toLocaleString('fr-FR',{minimumFractionDigits:2})+' DH',200,y,{align:'right'});
+  doc.text('TVA ('+d.rate+' %) : '+d.vat.toLocaleString('fr-FR',{minimumFractionDigits:2})+' DH',200,y+7,{align:'right'});
+  doc.text('Total TTC : '+d.ttc.toLocaleString('fr-FR',{minimumFractionDigits:2})+' DH',200,y+14,{align:'right'});
+  const safe=(d.market.market_number||'marche').toString().replace(/[^a-z0-9_-]/gi,'_');
+  doc.save('DPETLE_BOQ_'+safe+'.pdf');
+  exportStatus('Fichier PDF généré avec succès.');
+ }catch(e){exportStatus('Export PDF impossible : '+(e.message||e),true);}
+}
+
+
+
+async function getFinanceExportData(){
+ if(!financeMarketId)throw new Error('Sélectionnez un marché.');
+ const market=marketsCache.find(m=>m.id===financeMarketId);
+ if(!market)throw new Error('Marché introuvable.');
+ const {data,error}=await db.from('decomptes').select('*').eq('market_id',financeMarketId).order('decompte_date',{ascending:true});
+ if(error)throw error;
+ const rows=data||[];
+ const paid=rows.filter(x=>x.status==='Payé').reduce((sum,x)=>sum+Number(x.amount_ttc||0),0);
+ const validated=rows.filter(x=>x.status==='Validé').reduce((sum,x)=>sum+Number(x.amount_ttc||0),0);
+ const amount=marketAmountTTC(market);
+ return {market,rows,amount,paid,validated,remaining:Math.max(0,amount-paid),progress:amount>0?Math.min(100,paid/amount*100):0};
+}
+function financeExportMsg(message,isError=false){
+ const el=document.getElementById('financeExportMessage');
+ if(el){el.textContent=message;el.style.color=isError?'#b42318':'#18794e';}
+}
+async function exportFinanceExcel(){
+ try{
+  const d=await getFinanceExportData();
+  const data=[
+   ['SUIVI FINANCIER — DPETLE'],
+   ['Marché',d.market.market_number||''],
+   ['Entreprise',d.market.company||''],
+   [],
+   ['N° décompte','Date','Montant HT (DH)','TVA (%)','Montant TTC (DH)','État','Observations']
+  ];
+  d.rows.forEach(x=>data.push([x.decompte_number,x.decompte_date||'',Number(x.amount_ht||0),Number(x.tva_rate||0),Number(x.amount_ttc||0),x.status,x.notes||'']));
+  data.push([],['Montant du marché (DH)',d.amount],['Décomptes payés TTC (DH)',d.paid],['Décomptes validés TTC (DH)',d.validated],['Reste à payer (DH)',d.remaining],['Avancement financier (%)',Number(d.progress.toFixed(2))]);
+  const wb=XLSX.utils.book_new(),ws=XLSX.utils.aoa_to_sheet(data);
+  ws['!cols']=[{wch:24},{wch:15},{wch:22},{wch:12},{wch:22},{wch:20},{wch:42}];
+  XLSX.utils.book_append_sheet(wb,ws,'Suivi financier');
+  const safe=String(d.market.market_number||'marche').replace(/[^a-z0-9_-]/gi,'_');
+  XLSX.writeFile(wb,'DPETLE_Suivi_financier_'+safe+'.xlsx');
+  financeExportMsg('Fichier Excel généré avec succès.');
+ }catch(e){financeExportMsg('Export Excel impossible : '+(e.message||e),true);}
+}
+async function exportFinancePDF(){
+ try{
+  const d=await getFinanceExportData();
+  if(!window.jspdf?.jsPDF)throw new Error('La bibliothèque PDF ne s’est pas chargée. Rechargez la page.');
+  const doc=new window.jspdf.jsPDF({orientation:'landscape',unit:'mm',format:'a4'});
+  doc.setFont('helvetica','bold');doc.setFontSize(16);doc.text('SUIVI FINANCIER',14,16);
+  doc.setFont('helvetica','normal');doc.setFontSize(10);
+  doc.text('DPETLE — Province de Boulemane',14,23);
+  doc.text('Marché : '+(d.market.market_number||''),14,30);
+  const body=d.rows.map(x=>[String(x.decompte_number||''),String(x.decompte_date||''),Number(x.amount_ht||0).toLocaleString('fr-FR',{minimumFractionDigits:2}),Number(x.tva_rate||0).toLocaleString('fr-FR'),Number(x.amount_ttc||0).toLocaleString('fr-FR',{minimumFractionDigits:2}),String(x.status||''),String(x.notes||'')]);
+  doc.autoTable({startY:36,head:[['N° décompte','Date','HT (DH)','TVA (%)','TTC (DH)','État','Observations']],body,styles:{fontSize:8,cellPadding:2},headStyles:{fillColor:[31,78,121]}});
+  let y=doc.lastAutoTable.finalY+9;
+  if(y>175){doc.addPage();y=20;}
+  doc.setFont('helvetica','bold');doc.setFontSize(10);
+  doc.text('Montant du marché : '+d.amount.toLocaleString('fr-FR',{minimumFractionDigits:2})+' DH',14,y);
+  doc.text('Décomptes payés : '+d.paid.toLocaleString('fr-FR',{minimumFractionDigits:2})+' DH',14,y+7);
+  doc.text('Décomptes validés : '+d.validated.toLocaleString('fr-FR',{minimumFractionDigits:2})+' DH',14,y+14);
+  doc.text('Reste à payer : '+d.remaining.toLocaleString('fr-FR',{minimumFractionDigits:2})+' DH',155,y,{align:'left'});
+  doc.text('Avancement financier : '+d.progress.toLocaleString('fr-FR',{maximumFractionDigits:2})+' %',155,y+7,{align:'left'});
+  const safe=String(d.market.market_number||'marche').replace(/[^a-z0-9_-]/gi,'_');
+  doc.save('DPETLE_Suivi_financier_'+safe+'.pdf');
+  financeExportMsg('Fichier PDF généré avec succès.');
+ }catch(e){financeExportMsg('Export PDF impossible : '+(e.message||e),true);}
+}
+
+let editingDecompteId=null;
+let financeMarketId=null;
+function financeMsg(message,isError=false){
+ const el=document.getElementById('decompteMessage');
+ if(el){el.textContent=message;el.style.color=isError?'#b42318':'#18794e';}
+}
+function updateDecomptePreview(){
+ const ht=Number(document.getElementById('dAmount').value||0);
+ const tva=Number(document.getElementById('dTva').value||0);
+ document.getElementById('dTtcPreview').textContent=money(ht*(1+tva/100));
+}
+function resetDecompteForm(){
+ editingDecompteId=null;
+ document.getElementById('decompteForm').reset();
+ document.getElementById('dAmount').value='0';
+ document.getElementById('dTva').value='20';
+ document.getElementById('dSaveBtn').textContent='Enregistrer le décompte';
+ document.getElementById('decompteFormTitle').textContent='Ajouter un décompte';
+ updateDecomptePreview();
+}
+function populateFinanceMarkets(){
+ const sel=document.getElementById('financeMarketSelect');
+ const previous=financeMarketId||sel.value;
+ sel.innerHTML='<option value="">Sélectionner un marché</option>'+marketsCache.map(m=>{
+  const p=projects.find(x=>x.id===m.project_id);
+  return '<option value="'+m.id+'">'+escapeHtml(m.market_number||'Marché')+' — '+escapeHtml(p?.code||m.projects?.code||'Projet')+'</option>';
+ }).join('');
+ if(previous&&marketsCache.some(m=>m.id===previous)){sel.value=previous;financeMarketId=previous;}
+}
+async function loadFinance(){
+ if(!currentUser)return;
+ const {data,error}=await db.from('markets').select('*, projects(code,title)').order('created_at',{ascending:false});
+ if(error){financeMsg('Erreur de chargement des marchés : '+error.message,true);return;}
+ marketsCache=data||[];
+ populateFinanceMarkets();
+ const ids=marketsCache.map(m=>m.id);
+ let all=[];
+ if(ids.length){
+  const {data:rows,error:e}=await db.from('decomptes').select('*').in('market_id',ids);
+  if(e){financeMsg('Erreur de chargement des décomptes : '+e.message,true);return;}
+  all=rows||[];
+ }
+ const totalMarkets=marketsCache.reduce((a,m)=>a+marketAmountTTC(m),0);
+ const paid=all.filter(x=>x.status==='Payé').reduce((a,x)=>a+Number(x.amount_ttc||0),0);
+ document.getElementById('finTotalMarkets').textContent=money(totalMarkets);
+ document.getElementById('finTotalPaid').textContent=money(paid);
+ document.getElementById('finRemaining').textContent=money(Math.max(0,totalMarkets-paid));
+ if(financeMarketId)await selectFinanceMarket(financeMarketId);
+}
+async function selectFinanceMarket(id){
+ financeMarketId=id||null;
+ resetDecompteForm();
+ if(!id){
+  document.getElementById('decomptesList').innerHTML='<div class="card muted">Sélectionnez un marché pour afficher les décomptes.</div>';
+  ['finMarketAmount','finMarketPaid','finMarketRemaining','finMarketProgress'].forEach(x=>document.getElementById(x).textContent='—');
+  return;
+ }
+ const market=marketsCache.find(m=>m.id===id);
+ if(!market)return;
+ const {data,error}=await db.from('decomptes').select('*').eq('market_id',id).order('decompte_date',{ascending:false});
+ if(error){financeMsg('Erreur : '+error.message,true);return;}
+ const rows=data||[];
+ const amount=marketAmountTTC(market);
+ const paid=rows.filter(x=>x.status==='Payé').reduce((a,x)=>a+Number(x.amount_ttc||0),0);
+ const remaining=Math.max(0,amount-paid);
+ const progress=amount>0?Math.min(100,paid/amount*100):0;
+ document.getElementById('finMarketAmount').textContent=money(amount)+' TTC';
+ document.getElementById('finMarketPaid').textContent=money(paid);
+ document.getElementById('finMarketRemaining').textContent=money(remaining);
+ document.getElementById('finMarketProgress').textContent=progress.toLocaleString('fr-FR',{maximumFractionDigits:2})+' %';
+ renderDecomptes(rows);
+}
+function renderDecomptes(rows){
+ const host=document.getElementById('decomptesList');
+ if(!rows.length){host.innerHTML='<div class="card muted">Aucun décompte enregistré pour ce marché.</div>';return;}
+ host.innerHTML='<table><thead><tr><th>N°</th><th>Date</th><th>HT</th><th>TTC</th><th>État</th><th>Actions</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+escapeHtml(x.decompte_number)+'</td><td>'+escapeHtml(x.decompte_date||'—')+'</td><td>'+money(x.amount_ht)+'</td><td>'+money(x.amount_ttc)+'</td><td>'+escapeHtml(x.status)+'</td><td><button class="btn" data-id="'+x.id+'" onclick="editDecompte(this.dataset.id)">Modifier</button> <button class="btn" style="color:#b42318" data-id="'+x.id+'" onclick="deleteDecompte(this.dataset.id)">Supprimer</button></td></tr>').join('')+'</tbody></table>';
+}
+async function saveDecompte(e){
+ e.preventDefault();
+ if(!financeMarketId){financeMsg('Sélectionnez un marché avant l’enregistrement.',true);return;}
+ const ht=Number(document.getElementById('dAmount').value||0),rate=Number(document.getElementById('dTva').value||0);
+ if(ht<0||rate<0||rate>100){financeMsg('Vérifiez le montant HT et le taux de TVA.',true);return;}
+ const values={market_id:financeMarketId,decompte_number:document.getElementById('dNumber').value.trim(),decompte_date:document.getElementById('dDate').value||null,amount_ht:ht,tva_rate:rate,amount_ttc:ht*(1+rate/100),status:document.getElementById('dStatus').value,notes:document.getElementById('dNotes').value.trim()||null};
+ const result=editingDecompteId?await db.from('decomptes').update(values).eq('id',editingDecompteId):await db.from('decomptes').insert(values);
+ if(result.error){financeMsg('Erreur : '+result.error.message+' — les champs sont conservés.',true);return;}
+ resetDecompteForm();
+ financeMsg('Décompte enregistré avec succès.');
+ await loadFinance();
+}
+async function editDecompte(id){
+ const {data,error}=await db.from('decomptes').select('*').eq('id',id).single();
+ if(error){financeMsg('Chargement impossible : '+error.message,true);return;}
+ editingDecompteId=id;
+ document.getElementById('dNumber').value=data.decompte_number||'';
+ document.getElementById('dDate').value=data.decompte_date||'';
+ document.getElementById('dAmount').value=data.amount_ht??0;
+ document.getElementById('dTva').value=data.tva_rate??20;
+ document.getElementById('dStatus').value=data.status||'En préparation';
+ document.getElementById('dNotes').value=data.notes||'';
+ document.getElementById('dSaveBtn').textContent='Enregistrer les modifications';
+ document.getElementById('decompteFormTitle').textContent='Modifier le décompte';
+ updateDecomptePreview();
+ document.getElementById('decompteForm').scrollIntoView({behavior:'smooth',block:'center'});
+ financeMsg('Modification en cours. Les données existantes restent intactes tant que vous ne sauvegardez pas.');
+}
+async function deleteDecompte(id){
+ const {data,error}=await db.from('decomptes').select('decompte_number').eq('id',id).single();
+ if(error){financeMsg('Vérification impossible : '+error.message,true);return;}
+ if(!confirm('Supprimer définitivement le décompte '+data.decompte_number+' ?'))return;
+ const {error:e}=await db.from('decomptes').delete().eq('id',id);
+ if(e){financeMsg('Suppression impossible : '+e.message,true);return;}
+ financeMsg('Décompte supprimé.');
+ await loadFinance();
+}
+
+async function saveBoqItem(e){
+ e.preventDefault();const values={market_id:activeMarket,item_number:document.getElementById('bNumber').value.trim(),designation:document.getElementById('bDesignation').value.trim(),unit:document.getElementById('bUnit').value.trim()||null,quantity:Number(document.getElementById('bQuantity').value||0),unit_price:Number(document.getElementById('bPrice').value||0)};
+ const err=document.getElementById('boqError');
+ if(!values.item_number||!values.designation){err.textContent='Le numéro de prix et la désignation sont obligatoires.';return;}
+ if(values.quantity<0||values.unit_price<0||!Number.isFinite(values.quantity)||!Number.isFinite(values.unit_price)){err.textContent='Quantité et prix doivent être positifs.';return;}
+ const wasEditing=Boolean(editingBoqId);
+ const result=wasEditing?await db.from('market_items').update(values).eq('id',editingBoqId):await db.from('market_items').insert(values);
+ if(result.error){err.textContent='Erreur : '+result.error.message+' — vos champs sont conservés, vous pouvez réessayer.';return;}
+ resetBoqForm();
+ err.textContent=wasEditing?'Article modifié et enregistré avec succès.':'Article ajouté avec succès.';
+ await loadBoq();
+}
+async function editBoqItem(id){
+ const {data,error}=await db.from('market_items').select('*').eq('id',id).single();
+ if(error){document.getElementById('boqError').textContent='Impossible de charger cet article : '+error.message;return;}
+ editingBoqId=id;
+ document.getElementById('bNumber').value=data.item_number;
+ document.getElementById('bDesignation').value=data.designation;
+ document.getElementById('bUnit').value=data.unit||'';
+ document.getElementById('bQuantity').value=data.quantity;
+ document.getElementById('bPrice').value=data.unit_price;
+ document.getElementById('boqSaveBtn').textContent='Enregistrer les modifications';
+ document.getElementById('boqError').textContent='Mode modification : les changements ne seront enregistrés qu’après avoir appuyé sur « Enregistrer les modifications ».';
+ updateBoqTotal();
+ document.getElementById('boqForm').scrollIntoView({behavior:'smooth',block:'center'});
+}
+async function deleteBoqItem(id){
+ const {data,error:readError}=await db.from('market_items').select('item_number,designation').eq('id',id).single();
+ if(readError){document.getElementById('boqError').textContent='Impossible de vérifier l’article : '+readError.message;return;}
+ const label='N° '+data.item_number+' — '+data.designation;
+ if(!confirm('Confirmer la suppression définitive de cet article ?\\n\\n'+label+'\\n\\nCette action ne peut pas être annulée.'))return;
+ const {error}=await db.from('market_items').delete().eq('id',id);
+ if(error){document.getElementById('boqError').textContent='Suppression impossible : '+error.message;return;}
+ if(editingBoqId===id)resetBoqForm();
+ document.getElementById('boqError').textContent='Article supprimé : '+label;
+ await loadBoq();
+}
+
+
+// Gestion des documents DPETLE — PDF, Excel et images (sans Word)
+function documentMessage(message,isError=false){
+ const el=document.getElementById('docMessage');
+ if(el){el.textContent=message;el.style.color=isError?'#b42318':'#18794e';}
+}
+function fillDocumentSelectors(){
+ const projectOptions=projects.map(p=>'<option value="'+escapeHtml(p.id)+'">'+escapeHtml(p.code+' — '+p.name)+'</option>').join('');
+ const marketOptions=marketsCache.map(m=>'<option value="'+escapeHtml(m.id)+'">'+escapeHtml(m.market_number+' — '+(m.company||'Entreprise non renseignée'))+'</option>').join('');
+ ['docProject','docFilterProject'].forEach(id=>{
+  const el=document.getElementById(id);if(!el)return;
+  const previous=el.value;
+  el.innerHTML=(id==='docProject'?'<option value="">Sélectionner un projet</option>':'<option value="">Tous les projets</option>')+projectOptions;
+  if(previous)el.value=previous;
+ });
+ const market=document.getElementById('docMarket');
+ if(market){const previous=market.value;market.innerHTML='<option value="">Sélectionner un marché</option>'+marketOptions;if(previous)market.value=previous;}
+}
+async function loadProjectDocuments(){
+ if(!currentUser)return;
+ const host=document.getElementById('documentsList');
+ host.innerHTML='<div class="card muted">Chargement des documents…</div>';
+ if(!marketsCache.length)await loadMarkets();
+ fillDocumentSelectors();
+ let query=db.from('project_documents').select('*').order('created_at',{ascending:false});
+ const projectId=document.getElementById('docFilterProject').value;
+ const category=document.getElementById('docFilterCategory').value;
+ if(projectId)query=query.eq('project_id',projectId);
+ if(category)query=query.eq('category',category);
+ const {data,error}=await query;
+ if(error){host.innerHTML='<div class="card muted">Erreur de chargement : '+escapeHtml(error.message)+'</div>';return;}
+ const rows=data||[];
+ if(!rows.length){host.innerHTML='<div class="card muted">Aucun document enregistré pour ces critères.</div>';return;}
+ host.innerHTML=rows.map(d=>{
+  const project=projects.find(p=>p.id===d.project_id);
+  const market=marketsCache.find(m=>m.id===d.market_id);
+  const linked=project?project.code+' — '+project.name:(market?market.market_number:'—');
+  const size=d.file_size? (d.file_size/1024/1024).toFixed(2)+' Mo':'—';
+  return '<article class="card section"><div class="row"><div><b>'+escapeHtml(d.title)+'</b><div class="meta">'+escapeHtml(d.category)+' · '+escapeHtml(d.document_number||'Sans référence')+'</div></div><span class="pill">'+escapeHtml(d.document_date||'Date non renseignée')+'</span></div><p class="meta">Projet / marché : '+escapeHtml(linked)+' · '+escapeHtml(d.file_name)+' · '+size+'</p>'+(d.notes?'<p>'+escapeHtml(d.notes)+'</p>':'')+'<div class="actions"><button class="btn primary" type="button" onclick="downloadProjectDocument(\''+d.id+'\')">Télécharger / Ouvrir</button><button class="btn" style="color:#b42318" type="button" onclick="deleteProjectDocument(\''+d.id+'\')">Supprimer</button></div></article>';
+ }).join('');
+}
+async function uploadProjectDocument(event){
+ event.preventDefault();
+ const projectId=document.getElementById('docProject').value||null;
+ const marketId=document.getElementById('docMarket').value||null;
+ const file=document.getElementById('docFile').files[0];
+ if(!projectId&&!marketId){documentMessage('Choisissez au moins un projet ou un marché.',true);return;}
+ if(!file){documentMessage('Sélectionnez un fichier.',true);return;}
+ const allowed=/\.(pdf|xlsx|xls|csv|jpe?g|png)$/i;
+ if(!allowed.test(file.name)){documentMessage('Format non accepté. Utilisez PDF, Excel ou JPG/PNG. Les fichiers Word sont exclus.',true);return;}
+ if(file.size>25*1024*1024){documentMessage('Le fichier dépasse la limite de 25 Mo.',true);return;}
+ const btn=document.getElementById('docUploadBtn');btn.disabled=true;btn.textContent='Téléversement…';
+ try{
+  const cleanName=file.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9._-]/g,'_');
+  const path=(currentUser.id||'user')+'/'+Date.now()+'_'+cleanName;
+  const {error:uploadError}=await db.storage.from('dpetle-documents').upload(path,file,{contentType:file.type||'application/octet-stream',upsert:false});
+  if(uploadError)throw uploadError;
+  const payload={
+   project_id:projectId,market_id:marketId,
+   document_number:documentIdValue('docNumber'),
+   title:documentIdValue('docTitle'),
+   category:documentIdValue('docCategory'),
+   document_date:documentIdValue('docDate')||null,
+   file_name:file.name,file_path:path,mime_type:file.type||null,
+   file_size:file.size,notes:documentIdValue('docNotes')||null
+  };
+  const {error:insertError}=await db.from('project_documents').insert(payload);
+  if(insertError){
+   await db.storage.from('dpetle-documents').remove([path]);
+   throw insertError;
+  }
+  documentMessage('Document téléversé et enregistré avec succès.');
+  document.getElementById('documentForm').reset();
+  fillDocumentSelectors();
+  await loadProjectDocuments();
+ }catch(error){documentMessage('Erreur : '+(error.message||String(error)),true);}
+ finally{btn.disabled=false;btn.textContent='Téléverser le document';}
+}
+function documentIdValue(id){return document.getElementById(id).value.trim();}
+async function downloadProjectDocument(id){
+ const {data,error}=await db.from('project_documents').select('file_path,file_name').eq('id',id).single();
+ if(error){alert('Impossible de lire le document : '+error.message);return;}
+ const {data:linkData,error:linkError}=await db.storage.from('dpetle-documents').createSignedUrl(data.file_path,300,{download:data.file_name});
+ if(linkError){alert('Lien de téléchargement impossible : '+linkError.message);return;}
+ window.open(linkData.signedUrl,'_blank','noopener');
+}
+async function deleteProjectDocument(id){
+ const {data,error:readError}=await db.from('project_documents').select('title,file_path').eq('id',id).single();
+ if(readError){alert('Impossible de lire le document : '+readError.message);return;}
+ if(!confirm('Supprimer définitivement ce document et son fichier ?\n\n'+data.title+'\n\nCette action ne peut pas être annulée.'))return;
+ const {error:storageError}=await db.storage.from('dpetle-documents').remove([data.file_path]);
+ if(storageError){alert('Suppression du fichier impossible : '+storageError.message);return;}
+ const {error}=await db.from('project_documents').delete().eq('id',id);
+ if(error){alert('Le fichier a été supprimé mais la fiche document n’a pas pu être supprimée : '+error.message);return;}
+ documentMessage('Document supprimé.');
+ await loadProjectDocuments();
+}
+
+
+async function loadWorkProgress(){
+ if(!currentUser)return;
+ const sel=document.getElementById('workMarket'),msg=document.getElementById('workMessage');
+ if(!marketsCache.length)await loadMarkets();
+ const previous=sel.value;
+ sel.innerHTML='<option value="">Sélectionner un marché</option>'+marketsCache.map(m=>{const pr=projects.find(p=>p.id===m.project_id);return '<option value="'+escapeHtml(m.id)+'">'+escapeHtml(m.market_number+' — '+(pr?.code||'Projet')+' — '+(m.company||''))+'</option>';}).join('');
+ if(previous&&marketsCache.some(m=>m.id===previous))sel.value=previous;
+ if(!sel.value){document.getElementById('workStats').innerHTML='';document.getElementById('workItems').innerHTML='<div class="card muted">Sélectionnez un marché pour afficher sa situation physique.</div>';msg.textContent=marketsCache.length?'Choisissez un marché.':'Aucun marché enregistré.';return;}
+ const marketId=sel.value;
+ msg.textContent='Calcul de la situation en cours…';
+ const {data:boq,error:boqError}=await db.from('market_items').select('*').eq('market_id',marketId).order('item_number');
+ if(boqError){msg.textContent='Erreur de lecture du BOQ : '+boqError.message;return;}
+ const {data:heads,error:headError}=await db.from('attachements').select('id,attachment_number,status').eq('market_id',marketId);
+ if(headError){msg.textContent='Erreur de lecture des attachements : '+headError.message;return;}
+ const ids=(heads||[]).map(h=>h.id);let items=[];
+ if(ids.length){const {data,error}=await db.from('attachment_items').select('market_item_id,quantity,unit_price').in('attachment_id',ids);if(error){msg.textContent='Erreur de lecture des quantités : '+error.message;return;}items=data||[];}
+ const cumulative={};items.forEach(x=>cumulative[x.market_item_id]=(cumulative[x.market_item_id]||0)+Number(x.quantity||0));
+ let totalContract=0,totalExecuted=0,totalQty=0,executedQty=0,overrun=0;
+ const rows=(boq||[]).map(x=>{const q=Number(x.quantity||0),done=Number(cumulative[x.id]||0),pu=Number(x.unit_price||0),contract=q*pu,executed=done*pu,rate=q>0?done/q*100:0;totalContract+=contract;totalExecuted+=Math.min(done,q)*pu;totalQty+=q;executedQty+=done;if(done>q)overrun++;return {x,q,done,pu,contract,executed,rate};});
+ const pct=totalContract>0?Math.min(100,totalExecuted/totalContract*100):0;
+ document.getElementById('workStats').innerHTML='<div class="card stat"><label>Avancement physique estimé</label><b>'+pct.toLocaleString('fr-FR',{maximumFractionDigits:1})+' %</b><div class="bar"><i style="width:'+pct+'%"></i></div></div><div class="card stat"><label>Montant exécuté estimé HT</label><b>'+money(totalExecuted)+'</b></div><div class="card stat"><label>Montant contractuel BOQ HT</label><b>'+money(totalContract)+'</b></div><div class="card stat"><label>Attachements enregistrés</label><b>'+String((heads||[]).length)+'</b></div>';
+ document.getElementById('workItems').innerHTML=rows.length?'<table><thead><tr><th>N° prix</th><th>Désignation</th><th>Unité</th><th>Qté marché</th><th>Qté cumulée</th><th>Reste</th><th>Avancement</th><th>Montant exécuté HT</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+escapeHtml(r.x.item_number)+'</td><td>'+escapeHtml(r.x.designation)+'</td><td>'+escapeHtml(r.x.unit||'—')+'</td><td>'+r.q.toLocaleString('fr-FR')+'</td><td>'+r.done.toLocaleString('fr-FR')+(r.done>r.q?' ⚠️':'')+'</td><td>'+Math.max(0,r.q-r.done).toLocaleString('fr-FR')+'</td><td><div style="min-width:100px"><b>'+r.rate.toLocaleString('fr-FR',{maximumFractionDigits:1})+' %</b><div class="bar"><i style="width:'+Math.min(100,r.rate)+'%"></i></div></div></td><td>'+money(r.executed)+'</td></tr>').join('')+'</tbody></table>':'<div class="card muted">Aucun article BOQ enregistré pour ce marché.</div>';
+ msg.textContent='Situation calculée à partir de '+(heads||[]).length+' attachement(s). Les quantités dépassant le marché : '+overrun+' article(s).';
+}
+
+let attachmentBoqRows=[];
+function attachmentMessage(text,isError=false){
+ const el=document.getElementById('attMessage');if(el){el.textContent=text;el.style.color=isError?'#b42318':'#18794e';}
+}
+async function loadAttachments(){
+ if(!currentUser)return;
+ const sel=document.getElementById('attMarket');
+ const previous=sel.value;
+ if(!marketsCache.length)await loadMarkets();
+ sel.innerHTML='<option value="">Sélectionner un marché</option>'+marketsCache.map(m=>'<option value="'+escapeHtml(m.id)+'">'+escapeHtml(m.market_number+' — '+(m.company||''))+'</option>').join('');
+ if(previous)sel.value=previous;
+ document.getElementById('attDate').value ||= new Date().toISOString().slice(0,10);
+ await loadAttachmentHistory();
+ if(sel.value)await loadAttachmentItems();
+}
+async function loadAttachmentItems(){
+ const marketId=document.getElementById('attMarket').value;
+ const host=document.getElementById('attItemsHost');
+ attachmentBoqRows=[];
+ if(!marketId){host.innerHTML='<div class="card muted">Choisissez un marché pour charger les articles du BOQ.</div>';updateAttachmentTotal();return;}
+ const {data,error}=await db.from('market_items').select('*').eq('market_id',marketId).order('item_number');
+ if(error){host.innerHTML='<div class="card muted">Erreur : '+escapeHtml(error.message)+'</div>';return;}
+ attachmentBoqRows=data||[];
+ if(!attachmentBoqRows.length){host.innerHTML='<div class="notice">Aucun article BOQ pour ce marché. Ajoutez d’abord les articles dans « Marchés & BOQ ».</div>';return;}
+ const {data:headers,error:headerError}=await db.from('attachements').select('id').eq('market_id',marketId);
+ if(headerError){host.innerHTML='<div class="card muted">Erreur de lecture du cumul : '+escapeHtml(headerError.message)+'</div>';return;}
+ const headerIds=(headers||[]).map(x=>x.id);
+ let cumulRows=[];
+ if(headerIds.length){
+  const {data,error:itemError}=await db.from('attachment_items').select('market_item_id,quantity').in('attachment_id',headerIds);
+  if(itemError){host.innerHTML='<div class="card muted">Erreur de lecture des quantités cumulées : '+escapeHtml(itemError.message)+'</div>';return;}
+  cumulRows=data||[];
+ }
+ const cumulative={};
+ cumulRows.forEach(x=>cumulative[x.market_item_id]=(cumulative[x.market_item_id]||0)+Number(x.quantity||0));
+ host.innerHTML='<div class="tablewrap"><table><thead><tr><th>N°</th><th>Désignation</th><th>Unité</th><th>Qté marché</th><th>Qté cumulée</th><th>Qté attachement</th><th>Montant HT</th></tr></thead><tbody>'+
+ attachmentBoqRows.map((x,i)=>'<tr><td>'+escapeHtml(x.item_number)+'</td><td>'+escapeHtml(x.designation)+'</td><td>'+escapeHtml(x.unit||'—')+'</td><td>'+Number(x.quantity||0).toLocaleString('fr-FR')+'</td><td>'+Number(cumulative[x.id]||0).toLocaleString('fr-FR')+'</td><td><input class="att-qty" data-index="'+i+'" type="number" min="0" step="0.001" value="0" style="width:105px;padding:8px;border:1px solid #cfd9e3;border-radius:8px" oninput="updateAttachmentTotal()"></td><td id="att-line-'+i+'">0,00 DH</td></tr>').join('')+
+ '</tbody></table></div>';
+ updateAttachmentTotal();
+}
+function updateAttachmentTotal(){
+ let total=0;
+ attachmentBoqRows.forEach((x,i)=>{
+  const input=document.querySelector('.att-qty[data-index="'+i+'"]');
+  const q=Number(input?.value||0),line=q*Number(x.unit_price||0);total+=line;
+  const cell=document.getElementById('att-line-'+i);if(cell)cell.textContent=money(line);
+ });
+ document.getElementById('attTotal').textContent=money(total);
+}
+async function saveAttachment(event){
+ event.preventDefault();
+ const marketId=document.getElementById('attMarket').value;
+ const number=document.getElementById('attNumber').value.trim();
+ const date=document.getElementById('attDate').value;
+ if(!marketId||!number||!date){attachmentMessage('Le marché, le numéro et la date sont obligatoires.',true);return;}
+ const entries=attachmentBoqRows.map((x,i)=>({market_item_id:x.id,quantity:Number(document.querySelector('.att-qty[data-index="'+i+'"]')?.value||0),unit_price:Number(x.unit_price||0)})).filter(x=>x.quantity>0);
+ if(!entries.length){attachmentMessage('Saisissez au moins une quantité exécutée supérieure à zéro.',true);return;}
+ const btn=document.getElementById('attSaveBtn');btn.disabled=true;btn.textContent='Enregistrement…';
+ try{
+  const payload={market_id:marketId,attachment_number:number,attachment_date:date,period_start:document.getElementById('attStart').value||null,period_end:document.getElementById('attEnd').value||null,status:'Brouillon'};
+  const {data:header,error}=await db.from('attachements').insert(payload).select('id').single();
+  if(error)throw error;
+  const rows=entries.map(x=>({attachment_id:header.id,market_item_id:x.market_item_id,quantity:x.quantity,unit_price:x.unit_price}));
+  const {error:itemError}=await db.from('attachment_items').insert(rows);
+  if(itemError){
+   await db.from('attachements').delete().eq('id',header.id);
+   throw itemError;
+  }
+  attachmentMessage('Attachement enregistré avec succès.');
+  document.getElementById('attNumber').value='';
+  document.getElementById('attStart').value='';document.getElementById('attEnd').value='';
+  await loadAttachmentItems();await loadAttachmentHistory();
+ }catch(e){attachmentMessage('Erreur : '+(e.message||String(e)),true);}
+ finally{btn.disabled=false;btn.textContent='Enregistrer l’attachement';}
+}
+async function loadAttachmentHistory(){
+ const host=document.getElementById('attachmentsHistory');
+ const {data,error}=await db.from('attachements').select('*, markets(market_number)').order('attachment_date',{ascending:false});
+ if(error){host.innerHTML='<div class="card muted">Erreur : '+escapeHtml(error.message)+'</div>';return;}
+ const rows=data||[];
+ if(!rows.length){host.innerHTML='<div class="card muted">Aucun attachement enregistré.</div>';return;}
+ const ids=rows.map(x=>x.id);
+ const {data:items,error:itemError}=await db.from('attachment_items').select('attachment_id,quantity,unit_price').in('attachment_id',ids);
+ if(itemError){host.innerHTML='<div class="card muted">Erreur : '+escapeHtml(itemError.message)+'</div>';return;}
+ const sums={};(items||[]).forEach(x=>sums[x.attachment_id]=(sums[x.attachment_id]||0)+Number(x.quantity||0)*Number(x.unit_price||0));
+ host.innerHTML='<table><thead><tr><th>Attachement</th><th>Marché</th><th>Date</th><th>Montant HT</th><th>État</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+escapeHtml(x.attachment_number)+'</td><td>'+escapeHtml(x.markets?.market_number||'—')+'</td><td>'+escapeHtml(x.attachment_date||'—')+'</td><td>'+money(sums[x.id]||0)+'</td><td>'+escapeHtml(x.status||'Brouillon')+'</td></tr>').join('')+'</tbody></table>';
+}
+function resetAttachmentForm(){
+ attachmentBoqRows=[];document.getElementById('attItemsHost').innerHTML='<div class="card muted">Choisissez un marché pour charger les articles du BOQ.</div>';document.getElementById('attTotal').textContent=money(0);attachmentMessage('');
+}
+
+render();
+</script></body></html>
